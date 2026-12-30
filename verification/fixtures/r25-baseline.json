@@ -1,0 +1,2938 @@
+{
+ "layers": [
+  {
+   "id": 0,
+   "name": "Base",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "kp",
+     "params": [
+      458772
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458760
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458773
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458775
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458780
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458776
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458764
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458770
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458771
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458979,
+      458756
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458978,
+      458774
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458976,
+      458759
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458977,
+      458761
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458762
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458763
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458981,
+      458765
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458980,
+      458766
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458982,
+      458767
+     ]
+    },
+    {
+     "behavior": "mt",
+     "params": [
+      458983,
+      458803
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458781
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458779
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458758
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458777
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458757
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458769
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458768
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458806
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458807
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458808
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      4,
+      458828
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458810
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458794
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      168230945
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      2,
+      458796
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      3,
+      458793
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      3,
+      458794
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      2,
+      458792
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      168230945
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458810
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458811
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      4,
+      458793
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458834
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458831
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458833
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458832
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458796
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458977
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458977
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Game",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "kp",
+     "params": [
+      458793
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458772
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458760
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458773
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      4
+     ]
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      2
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458977
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458781
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      4
+     ]
+    },
+    {
+     "behavior": "mkp",
+     "params": [
+      2
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458775
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458762
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458779
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458777
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458758
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013243
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458976
+     ]
+    },
+    {
+     "behavior": "to",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458781
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458796
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458761
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458794
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458792
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "to",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "lt",
+     "params": [
+      4,
+      458793
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458784
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458783
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458785
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458782
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Nav",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "kp",
+     "params": [
+      168230992
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458826
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458834
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458829
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      168230991
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458855
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458847
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458848
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458849
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458835
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      50790443
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458832
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458833
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458831
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      17236011
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458839
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458844
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458845
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458846
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458838
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458977
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458827
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      786979
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458830
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      51118628
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458837
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458841
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458842
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458843
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458836
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458976
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458979
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458978
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458993
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      786980
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458840
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458850
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458850
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458851
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458851
+     ]
+    },
+    {
+     "behavior": "stick_scroll",
+     "params": [
+      65511
+     ]
+    },
+    {
+     "behavior": "stick_scroll",
+     "params": [
+      4293328896
+     ]
+    },
+    {
+     "behavior": "stick_scroll",
+     "params": [
+      25
+     ]
+    },
+    {
+     "behavior": "stick_scroll",
+     "params": [
+      1638400
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Mark",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "kp",
+     "params": [
+      34013214
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013215
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013216
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013217
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013218
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013219
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013220
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013221
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458804
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013236
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458782
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458783
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458784
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458785
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458786
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458787
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458788
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458789
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458790
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458791
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013237
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458805
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013222
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013223
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013231
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013232
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458799
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458800
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013233
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458801
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458816
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458814
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458813
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458797
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      34013229
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458817
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458820
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458821
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458977
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458979
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458976
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458978
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Device",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "to",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "to",
+     "params": [
+      5
+     ]
+    },
+    {
+     "behavior": "screen_next",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      0,
+      0
+     ]
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      3,
+      0
+     ]
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      3,
+      1
+     ]
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      3,
+      2
+     ]
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      3,
+      3
+     ]
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      3,
+      4
+     ]
+    },
+    {
+     "behavior": "to",
+     "params": [
+      5
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      2
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      1
+     ]
+    },
+    {
+     "behavior": "out",
+     "params": [
+      2
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "sys_reset",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      10
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      11
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      12
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      13
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      14
+     ]
+    },
+    {
+     "behavior": "bootloader",
+     "params": []
+    },
+    {
+     "behavior": "bt",
+     "params": [
+      4,
+      0
+     ]
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "studio_unlock",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "none",
+     "params": []
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      30
+     ]
+    },
+    {
+     "behavior": "kb_route",
+     "params": [
+      31
+     ]
+    },
+    {
+     "behavior": "bootloader",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "GameJoystick",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "kp",
+     "params": [
+      458795
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458772
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458760
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458782
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458764
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458773
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458783
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458775
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458784
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458781
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458779
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458762
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458777
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458780
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458763
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458785
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458768
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458793
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458796
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458761
+     ]
+    },
+    {
+     "behavior": "to",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458979
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458758
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "StickWASD",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "to",
+     "params": [
+      0
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458778
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458759
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458774
+     ]
+    },
+    {
+     "behavior": "kp",
+     "params": [
+      458756
+     ]
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Brank Layer",
+   "status": "okay",
+   "bindings": [
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    },
+    {
+     "behavior": "trans",
+     "params": []
+    }
+   ]
+  }
+ ],
+ "combos": [
+  {
+   "source_name": "MleftClkR",
+   "positions": [
+    16,
+    17
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     1
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "MrightClkR",
+   "positions": [
+    18,
+    17
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     2
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "MmidClkR",
+   "positions": [
+    18,
+    16
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     4
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "comboTb",
+   "positions": [
+    11,
+    12
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458795
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "SftTb",
+   "positions": [
+    12,
+    13
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     34013227
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "Cp",
+   "positions": [
+    21,
+    22
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     17235974
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "Pst",
+   "positions": [
+    22,
+    23
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     17235993
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "Ct",
+   "positions": [
+    23,
+    21
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     17235995
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "ScrnSht",
+   "positions": [
+    10,
+    11
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     168230934
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "MRightClkL",
+   "positions": [
+    1,
+    2
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     2
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "MLeftClkL",
+   "positions": [
+    2,
+    3
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     1
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "MmidClkL",
+   "positions": [
+    1,
+    3
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     4
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "ScrnShtMac",
+   "positions": [
+    0,
+    1
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     168230945
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "rleftclk2",
+   "positions": [
+    6,
+    7
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     1
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "rrightclk2",
+   "positions": [
+    8,
+    7
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     2
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "Allslct",
+   "positions": [
+    11,
+    13
+   ],
+   "layers": [
+    0
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     17235972
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "MmidClkR2",
+   "positions": [
+    6,
+    8
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "mkp",
+    "params": [
+     4
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": 150,
+   "slow_release": false
+  },
+  {
+   "source_name": "capscombo",
+   "positions": [
+    35,
+    36
+   ],
+   "layers": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458809
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "gameI",
+   "positions": [
+    23,
+    22
+   ],
+   "layers": [
+    1
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458764
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "gameH",
+   "positions": [
+    23,
+    21
+   ],
+   "layers": [
+    1
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458763
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "gameTab",
+   "positions": [
+    11,
+    12
+   ],
+   "layers": [
+    1
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458795
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "gameY",
+   "positions": [
+    20,
+    21
+   ],
+   "layers": [
+    1
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458780
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  },
+  {
+   "source_name": "gameM",
+   "positions": [
+    21,
+    22
+   ],
+   "layers": [
+    1
+   ],
+   "binding": {
+    "behavior": "kp",
+    "params": [
+     458768
+    ]
+   },
+   "timeout_ms": 50,
+   "require_prior_idle_ms": -1,
+   "slow_release": false
+  }
+ ],
+ "hold_taps": {
+  "mt": {
+   "flavor": "balanced",
+   "tapping_term_ms": 220,
+   "quick_tap_ms": -1,
+   "require_prior_idle_ms": 125,
+   "hold_trigger_key_positions": [],
+   "retro_tap": false,
+   "hold_while_undecided": false,
+   "hold_while_undecided_linger": false,
+   "hold_trigger_on_release": false
+  },
+  "lt": {
+   "flavor": "tap-preferred",
+   "tapping_term_ms": 200,
+   "quick_tap_ms": 300,
+   "require_prior_idle_ms": -1,
+   "hold_trigger_key_positions": [],
+   "retro_tap": false,
+   "hold_while_undecided": false,
+   "hold_while_undecided_linger": false,
+   "hold_trigger_on_release": false
+  }
+ },
+ "binding_arities": {
+  "bootloader": 0,
+  "bt": 2,
+  "kb_route": 1,
+  "kp": 1,
+  "lt": 2,
+  "mkp": 1,
+  "mt": 2,
+  "none": 0,
+  "out": 1,
+  "screen_next": 0,
+  "stick_scroll": 1,
+  "studio_unlock": 0,
+  "sys_reset": 0,
+  "to": 1,
+  "trans": 0
+ }
+}

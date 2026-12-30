@@ -1,0 +1,9 @@
+description: Complete signed packed-XY scroll snapping for LisM Device layer
+compatible: "lism,input-processor-device-scroll-snap"
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+  track-remainders:
+    type: boolean
+    description: Unused; fractional scroll is owned by this complete-frame processor

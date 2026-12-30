@@ -1,0 +1,3 @@
+description: LisM bounded runtime sequence slot
+compatible: "lism,behavior-sequence"
+include: one_param.yaml

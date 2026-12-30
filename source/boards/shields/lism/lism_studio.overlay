@@ -1,0 +1,22 @@
+/* Fixed eight-layer identity; one physical layout, with all module IDs retained. */
+/ {
+    lm_macro: lism_macro { compatible="lism,behavior-sequence"; #binding-cells=<1>; display-name="LisM Macro"; };
+    lm_tap: lism_tap { compatible="lism,behavior-sequence"; #binding-cells=<1>; display-name="LisM Tap Dance"; };
+    keymap { layer_7 { status = "okay"; }; };
+};
+&physical_40key_layout { status = "disabled"; };
+&kb_route { display-name = "LisM Route"; };
+&screen_next { display-name = "Next screen"; };
+&stick_scroll { display-name = "Stick Scroll"; };
+
+#include <layout_shift_maps.dtsi>
+/* Preserve the stock key_press device name, including saved bindings. */
+&kp { compatible = "zmk,behavior-layout-shift-key-press"; };
+/ { behaviors { original_key_press: original_key_press {
+    compatible = "zmk,behavior-key-press"; #binding-cells = <1>;
+    display-name = "Unmapped key press";
+}; }; };
+
+/ { lism_layout_maps {
+    layout-maps = <&layout_shift_map_us_to_jis &layout_shift_map_swap_ctrl_cmd>;
+}; };

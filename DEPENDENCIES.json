@@ -1,0 +1,141 @@
+{
+  "scope": "Comparison pins, not a west manifest. Actual resolved firmware pins are in source/config/west.yml and build_local.py. Client uses package-lock.json.",
+  "date": "2026-12-30",
+  "upstream": [
+    {
+      "name": "4mplelab/zmk-config-LisM",
+      "head": "32bd8a65f3551ad006454626d521337161f9a7af"
+    },
+    {
+      "name": "4mplelab/keeb-studio",
+      "head": "cecce57b5f3a0207142ed1677957d0a78f72d253"
+    }
+  ],
+  "comparison": [
+    {
+      "repo": "4mplelab/zmk-feature-zeroshift",
+      "ref": "feature/studio-require-unlock",
+      "sha": "893b94014d4c0dbfba01676fe614e20228bb56db"
+    },
+    {
+      "repo": "4mplelab/zmk",
+      "ref": "main+4mple",
+      "sha": "8e2acffbcaf1e026882c4097a65f0b3ee60dd8b3"
+    },
+    {
+      "repo": "4mplelab/zmk-driver-paw3222",
+      "ref": "feature/xy-resolution",
+      "sha": "b4a6ec478750005962607c8dd7f60ae033515f01"
+    },
+    {
+      "repo": "cormoran/zmk-module-ble-management",
+      "ref": "main",
+      "sha": "57738cc4fc6ba80e82a7ac57741a0339cb186cd4"
+    },
+    {
+      "repo": "4mplelab/zmk-module-settings-rpc",
+      "ref": "fix/get-activity-settings-values",
+      "sha": "f917d082bc5806b3930cd5d35f388a9b7305db58"
+    },
+    {
+      "repo": "4mplelab/zmk-module-runtime-input-processor",
+      "ref": "feature/active-layers-top",
+      "sha": "6bb97166c0e396ede96f64ee28cb769d1042ccd5"
+    },
+    {
+      "repo": "4mplelab/zmk-input-processor-straighten",
+      "ref": "main",
+      "sha": "27d67476f6a30874e02e6e752b5dbbf4b9188a1b"
+    },
+    {
+      "repo": "4mplelab/zmk-behavior-runtime-sensor-rotate",
+      "ref": "feature/clicks-per-trigger",
+      "sha": "ecd4048e8d704afd3959c2cdf892b4da1990b8d4"
+    },
+    {
+      "repo": "4mplelab/zmk-feature-web-firmware-updater",
+      "ref": "main",
+      "sha": "b22f252f646e970d03095f56972bce33c79ddee9"
+    },
+    {
+      "repo": "4mplelab/zmk-feature-ble-radio",
+      "ref": "main",
+      "sha": "edde9b2f1587547fa2c1b5cebd5ed4c336215661"
+    },
+    {
+      "repo": "cormoran/zmk-feature-device-info",
+      "ref": "main",
+      "sha": "8cedd2dd9f04e19ea5a17b94914dd47a09d8db11"
+    },
+    {
+      "repo": "cormoran/zmk-feature-runtime-combo",
+      "ref": "main",
+      "sha": "05eb97b1cc6f8833cb6ef7f56bd6e84f18990b96"
+    },
+    {
+      "repo": "cormoran/zmk-feature-runtime-macro",
+      "ref": "main",
+      "sha": "f8a15d176b9caec3c279c637463faa9ba8056f6d"
+    },
+    {
+      "repo": "cormoran/zmk-feature-runtime-tapdance",
+      "ref": "main",
+      "sha": "e1f0fa2c8b0d72434e2277e07e7dddb4ce071ce8"
+    },
+    {
+      "repo": "cormoran/zmk-feature-watchdog",
+      "ref": "main",
+      "sha": "ac442b55797c05234e0dd12f7a5718959aa35840"
+    },
+    {
+      "repo": "cormoran/zmk-feature-default-layer",
+      "ref": "feat/settings-initialized-event",
+      "sha": "ef1f5b61b14e4f78172d3b6590afb3a39412fafe"
+    },
+    {
+      "repo": "cormoran/zmk-feature-os-detection",
+      "ref": "main",
+      "sha": "3052679f645b8fc1997275c2eaa6b86bdd55ca01"
+    },
+    {
+      "repo": "cormoran/zmk-feature-fast-keymap",
+      "ref": "main",
+      "sha": "21d9af3c2ad694f823ad007b361b091c1e366eee"
+    },
+    {
+      "repo": "4mplelab/zmk-feature-input-stream",
+      "ref": "feature/secure-stream-v2",
+      "sha": "0e124a2e30b95150db91f076fb6608771ef908ee"
+    },
+    {
+      "repo": "cormoran/zmk-feature-custom-settings",
+      "ref": "main",
+      "sha": "050c2b736e8bac74c3db14619a4c3f8f1a55d4f4"
+    },
+    {
+      "repo": "4mplelab/zmk-feature-runtime-hold-tap",
+      "ref": "main",
+      "sha": "06c69926d4066e073f8f3cbe3bb67bb4328dd4c5"
+    },
+    {
+      "repo": "4mplelab/zmk-vfx-status-led",
+      "ref": "main",
+      "sha": "bf5e4354da53bff9b357d7e2c8929a52fb687995"
+    },
+    {
+      "repo": "4mplelab/zmk-layout-shift",
+      "ref": "v2-public-state-api",
+      "sha": "f8e458e1535d13d3739dfd01a7276b35dc7f9645"
+    },
+    {
+      "repo": "4mplelab/zmk-feature-endpoint-layout-shift",
+      "ref": "main",
+      "sha": "4af1df277d48fee763b9801d009a811d088f64a3"
+    },
+    {
+      "repo": "4mplelab/keebline",
+      "ref": "48936268501f6cbbc029b2631ee44e6efe84b6b4",
+      "sha": "48936268501f6cbbc029b2631ee44e6efe84b6b4"
+    }
+  ]
+}

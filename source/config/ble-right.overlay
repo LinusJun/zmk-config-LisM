@@ -1,0 +1,2 @@
+#include "../boards/shields/lism/lism_dongle.overlay"
+/ { chosen { zmk,kscan = &kscan0; }; };

@@ -1,0 +1,18 @@
+# Delete all unused properties.
+
+# Give your module a name
+name: zmk-feature-os-detection
+build:
+  # List your dependencies
+  # OS state is held in RAM. LisM uses its own per-host settings.
+  # Folder containing a "CMakeLists.txt" (. = root)
+  cmake: .
+  # Kconfig filepath
+  kconfig: Kconfig
+  settings:
+    # Folder containing a "boards" folder (. = root)
+    board_root: .
+    # Folder containing a "dts" folder (. = root)
+    dts_root: .
+    # Folder containing a "snippets" folder (. = root)
+    snippet_root:  .

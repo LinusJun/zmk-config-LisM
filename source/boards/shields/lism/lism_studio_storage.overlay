@@ -1,0 +1,32 @@
+/* 64 KiB total. Legacy bonds stay at their original address and NVS geometry.
+ * The lower 32 KiB is private to Studio's two-generation snapshot store.
+ * Do not point zephyr,settings-partition at the Studio partition. */
+&flash0 {
+    partitions {
+        lism_studio_partition: partition@e4000 {
+            label = "lism_studio_snapshots";
+            reg = <0x000e4000 0x00008000>;
+        };
+    };
+};
+&storage_partition { reg = <0x000ec000 0x00008000>; };
+&code_partition { reg = <0x00027000 0x000bd000>; };
+
+&p25q16h {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        fw_staging_partition: partition@0 {
+            label = "fw-staging";
+            reg = <0x00000000 0x000bd000>;
+        };
+    };
+};
+
+/ {
+    chosen {
+        zmk,web-firmware-updater-staging = &fw_staging_partition;
+    };
+};

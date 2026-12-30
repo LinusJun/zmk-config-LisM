@@ -1,5 +1,0 @@
-name: zmk-config-LisM
-build:
-  settings:
-    board_root: .
-    snippet_root: .

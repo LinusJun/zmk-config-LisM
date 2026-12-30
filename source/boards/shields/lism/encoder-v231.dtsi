@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: MIT
+ * 4mplelab LisM fcff4206, EC11 hardware profile only.
+ * ZMK assigns indices by phandle order, including the disabled opposite
+ * hand (DEVICE_DT_GET_OR_NULL). Keep both positions on the receiver too.
+ * Never acquire P0.10 or D6 on a 4waystick / PAW board. */
+#define LISM_EC11_PINS \
+        compatible = "alps,ec11"; \
+        a-gpios = <&xiao_d 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; \
+        b-gpios = <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; \
+        steps = <12>; \
+        status = "disabled"
+/ {
+    lism_ec_left: encoder-left { LISM_EC11_PINS; };
+    lism_ec_right: encoder-right { LISM_EC11_PINS; };
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&lism_ec_left &lism_ec_right>;
+        triggers-per-rotation = <6>;
+    };
+};
+#undef LISM_EC11_PINS
