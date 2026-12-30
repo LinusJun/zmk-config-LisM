@@ -1,0 +1,25 @@
+{
+  "target": "right",
+  "file": "LisM_BLE_Right_Trackball_Standalone.uf2",
+  "sha256": "b7e34e93f203f489c1d14f6038d1b4ee90cfa7ed7f071fa1513824ae3131dc84",
+  "size": 735744,
+  "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
+  "pins": {
+    "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
+    "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
+    "zephyr": "10ba6d0cb38bc3d258775d27982f707599320085",
+    "prospector-zmk-module": "ed98221f3b52b7066dbb10ba3af8a29150b93a5a",
+    "zmk-driver-paw3222": "df652881be2520bde4f64ab6ca35e4c5708f4f9b",
+    "zmk-rgbled-widget": "e6b467792a1dabef8cfa5c9fd26bfefc9c16662b",
+    "zmk-feature-charge-indicator": "f0d311ed7804cda0e5837ef902f0419aeace4a88"
+  },
+  "hardware_tested": false,
+  "uf2_bounds": {
+    "blocks": 1437,
+    "min_address": "0x27000",
+    "exclusive_end": "0x80d00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false
+  }
+}

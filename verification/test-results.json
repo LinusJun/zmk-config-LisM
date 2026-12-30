@@ -1,142 +1,2030 @@
 {
-  "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
   "hardware_tested": false,
-  "tests": {
-    "from-r26": [
-      "PASS signed R26 -> R28 role 1 654080 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R28 role 2 673792 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R28 role 3 367872 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R28 role 4 228096 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R28 role 5 216576 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R28 role 6 216576 bytes, full transfer + refusal cases"
-    ],
-    "game": [
-      "PASS plain F/Z by value over all 58 Game inputs, both Z keys, mixed pair, overlapping aliases",
-      "PASS remapped F and Z on both sources, original disconnect, other disconnect, retrigger ownership and split taps",
-      "PASS ordinary taps / 250 and 251 ms / 1.5 seconds / single re-press preserves deadline / double re-trigger / long physical hold / independent keys / stale timer / rollover",
-      "PASS layer change / reconnect / output fence / remap / missing endpoint / overlapping HID owner / 6KRO capacity",
-      "PASS independent settings / all 65536 field values / conflict / persistence / wear guard / error / corrupt record",
-      "PASS 10000 virtual input sequences including 32-bit clock wrap"
-    ],
-    "hid-snapshots": [
+  "version": 30,
+  "build": "1977a927ec4a04b1",
+  "queue_checks": {
+    "ble_host": "PASS BLE queue 10000 mixed cycles, merge and button barriers, retry order, stale completion, overflow, 1500 ms stall, peer-specific cleanup",
+    "usb": [
       "PASS identical R26/R27 HID traces, NKRO=0 boot=0, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 6faa8a27908c86bd",
       "PASS identical R26/R27 HID traces, NKRO=0 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 00cb8b6e5664c8ba",
       "PASS identical R26/R27 HID traces, NKRO=1 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 385bf97af9b63977"
     ],
-    "left-held-mode-switch": [
-      "PASS actual left mode worker: 120-second hold preserves accepted target; release completes transition"
+    "usb_depth": 64,
+    "ble_host_depth": 96,
+    "split_position_depth": 96,
+    "simulated": true
+  },
+  "stack_frames": {
+    "method": "Recompile selected TUs with -fstack-usage in /tmp using their build flags.\nMeasures single C frames, not high-water marks or nested call chains.",
+    "hardware_tested": false,
+    "roles": {
+      "home": {
+        "output.c": [
+          {
+            "function": "update_output_widget",
+            "bytes": 56,
+            "kind": "static"
+          },
+          {
+            "function": "set_usb_btn_state",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "set_ble_btn_state",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_widget_output_init",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "set_slot_active",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_output_refresh",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "endpoint_changed_listener",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "create_toggle_btn",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "ble_active_profile_changed_listener",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lv_obj_set_style_pad_all.constprop",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "output_refresh_work",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_widget_output_obj",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_output_recolor",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "game_hold.c": [
+          {
+            "function": "lism_game_binding",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "load_game",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_overlay",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_control",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "schedule",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "timeout",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "clear",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "valid_pair",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "layer_changed",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_forget_taps",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_idle",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_reset",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_source_gone",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "plus.c": [
+          {
+            "function": "sync_worker",
+            "bytes": 80,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_control",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "send_layer",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_changed",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "profile_work",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "automatic",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_done",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "peer_down",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "layer_worker",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "lism_peer_changed.part.0",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "policy_event",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "layer_indicator",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_activity",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_backlight",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_apply_route",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_profile_manual",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_peer_changed",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "event_manager.c": [
+          {
+            "function": "zmk_event_manager_handle_from",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_raise_after",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_raise_at",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_raise",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_release",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "input_listener.c": [
+          {
+            "function": "apply_config.constprop",
+            "bytes": 56,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler.part.0",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_0",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_1",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_2",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_3",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_4",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "hog.c": [
+          {
+            "function": "host_send",
+            "bytes": 160,
+            "kind": "static"
+          },
+          {
+            "function": "host_enqueue",
+            "bytes": 64,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_purge",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_mouse_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_consumer_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "host_disconnected",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "write_hids_leds_report",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_report_ref",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_report_map",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_info",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_connection_idle",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "write_ctrl_point",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "host_complete",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "host_pop",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_keyboard_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_consumer_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_mouse_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_idle",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "input_ccc_changed",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_init",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "host_kick",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "host_cancel_inflight",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "k_mutex_lock.constprop.isra",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "k_mutex_unlock.constprop.isra",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_keyboard_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_consumer_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_mouse_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "usb_hid.c": [
+          {
+            "function": "zmk_usb_hid_send_report",
+            "bytes": 88,
+            "kind": "static"
+          },
+          {
+            "function": "usb_snapshot_send",
+            "bytes": 64,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_transport_status",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_init",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "set_report_cb",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "get_report_cb",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_prepare_dma",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "usb_append",
+            "bytes": 12,
+            "kind": "static"
+          },
+          {
+            "function": "usb_invalidate_locked",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_protocol_changed",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_keyboard_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_consumer_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_mouse_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "usb_new_generation",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "usb_snapshot_kick",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "in_ready_cb",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_dma_current",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "display.c": [
+          {
+            "function": "refresh",
+            "bytes": 448,
+            "kind": "static"
+          },
+          {
+            "function": "kv_draw",
+            "bytes": 360,
+            "kind": "static"
+          },
+          {
+            "function": "kv_update",
+            "bytes": 192,
+            "kind": "static"
+          },
+          {
+            "function": "kv_text",
+            "bytes": 128,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_display_create",
+            "bytes": 80,
+            "kind": "static"
+          },
+          {
+            "function": "kv_legend",
+            "bytes": 56,
+            "kind": "static"
+          },
+          {
+            "function": "icon_tint",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "kv_panel",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "box",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "label",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "kv_tile",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "kv_via",
+            "bytes": 12,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "kv_clear_fx",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "event",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_ui_mode",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_screen_toggle",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "kv_intersects",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_screen_duty",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_scanner_layer",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "keyview.c": [
+          {
+            "function": "load_view",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_command",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_vivid",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_flags",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ]
+      },
+      "work": {
+        "output.c": [
+          {
+            "function": "update_output_widget",
+            "bytes": 56,
+            "kind": "static"
+          },
+          {
+            "function": "set_usb_btn_state",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "set_ble_btn_state",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_widget_output_init",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "set_slot_active",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_output_refresh",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "endpoint_changed_listener",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "create_toggle_btn",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "ble_active_profile_changed_listener",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lv_obj_set_style_pad_all.constprop",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "output_refresh_work",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_widget_output_obj",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_output_recolor",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "game_hold.c": [
+          {
+            "function": "lism_game_binding",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "load_game",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_overlay",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_control",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "schedule",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "timeout",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "clear",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "valid_pair",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "layer_changed",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_forget_taps",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_idle",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_reset",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_game_source_gone",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "plus.c": [
+          {
+            "function": "sync_worker",
+            "bytes": 80,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_control",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "send_layer",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_changed",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "profile_work",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "automatic",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_done",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "peer_down",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "layer_worker",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "lism_peer_changed.part.0",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "policy_event",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "layer_indicator",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_plus_activity",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_backlight",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_apply_route",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_profile_manual",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_peer_changed",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "event_manager.c": [
+          {
+            "function": "zmk_event_manager_handle_from",
+            "bytes": 128,
+            "kind": "dynamic,bounded"
+          },
+          {
+            "function": "zmk_event_manager_raise_after",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_raise_at",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_raise",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_event_manager_release",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "input_listener.c": [
+          {
+            "function": "apply_config.constprop",
+            "bytes": 104,
+            "kind": "dynamic,bounded"
+          },
+          {
+            "function": "input_handler.part.0",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_0",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_1",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_2",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_3",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "input_handler_4",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "hog.c": [
+          {
+            "function": "host_send",
+            "bytes": 160,
+            "kind": "static"
+          },
+          {
+            "function": "host_enqueue",
+            "bytes": 64,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_purge",
+            "bytes": 48,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_mouse_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_consumer_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_input_report",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "host_disconnected",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "write_hids_leds_report",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_report_ref",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_report_map",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "read_hids_info",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_connection_idle",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "write_ctrl_point",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "host_complete",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "host_pop",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_keyboard_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_consumer_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_mouse_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_hog_idle",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "input_ccc_changed",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_init",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "host_kick",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "host_cancel_inflight",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "k_mutex_lock.constprop.isra",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "k_mutex_unlock.constprop.isra",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_keyboard_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_consumer_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_hog_send_mouse_report_to_profile",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "usb_hid.c": [
+          {
+            "function": "zmk_usb_hid_send_report",
+            "bytes": 88,
+            "kind": "static"
+          },
+          {
+            "function": "usb_snapshot_send",
+            "bytes": 64,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_transport_status",
+            "bytes": 24,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_init",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "set_report_cb",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "get_report_cb",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_prepare_dma",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "usb_append",
+            "bytes": 12,
+            "kind": "static"
+          },
+          {
+            "function": "usb_invalidate_locked",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_protocol_changed",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_keyboard_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_consumer_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "zmk_usb_hid_send_mouse_report",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "usb_new_generation",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "usb_snapshot_kick",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "in_ready_cb",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_usb_dma_current",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "display.c": [
+          {
+            "function": "refresh",
+            "bytes": 448,
+            "kind": "static"
+          },
+          {
+            "function": "kv_draw",
+            "bytes": 360,
+            "kind": "static"
+          },
+          {
+            "function": "kv_update",
+            "bytes": 192,
+            "kind": "static"
+          },
+          {
+            "function": "kv_text",
+            "bytes": 128,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_display_create",
+            "bytes": 80,
+            "kind": "static"
+          },
+          {
+            "function": "kv_legend",
+            "bytes": 56,
+            "kind": "static"
+          },
+          {
+            "function": "icon_tint",
+            "bytes": 40,
+            "kind": "static"
+          },
+          {
+            "function": "kv_panel",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "box",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "label",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "kv_tile",
+            "bytes": 16,
+            "kind": "static"
+          },
+          {
+            "function": "kv_via",
+            "bytes": 12,
+            "kind": "static"
+          },
+          {
+            "function": "k_uptime_get_32",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "kv_clear_fx",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "event",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_ui_mode",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "lism_ble_screen_toggle",
+            "bytes": 8,
+            "kind": "static"
+          },
+          {
+            "function": "kv_intersects",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_screen_duty",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_scanner_layer",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "keyview.c": [
+          {
+            "function": "load_view",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_command",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_vivid",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "function": "lism_view_flags",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ]
+      }
+    }
+  },
+  "ram_comparison": {
+    "prior": "c84fb6ef05e24ce5fb4c7e3a8576594d7982a7e3d08769d48980f2bb750316a4",
+    "current": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
+    "changed_source": [
+      "source/config/ble-home.conf",
+      "source/config/ble-work.conf",
+      "source/src/ble_route/keyview_draw.inc",
+      "source/src/ble_route/keyview_fx.inc",
+      "source/src/ble_route/keyview_gridnik.inc",
+      "source/src/ble_route/keyview_splash.inc",
+      "source/src/ble_route/palette.h",
+      "source/src/prospector_lock_indicators.c",
+      "source/studio_release.txt",
+      "source/tools/keyview_gridnik.py",
+      "source/tools/keyview_splash.py",
+      "source/tools/prepare_palette.py"
     ],
-    "model-snapshot": [
-      "PASS R25 migration and 64-step press / release macro validation",
-      "PASS R7 migration, R8 ABI, macros, tap dance, CPI, power, LED, display",
-      "PASS model ABI, signed sentinels, 8x58 bounds, duplicate/layer/disabled combo, role, strings, future schema",
-      "PASS: 4101 power-cut boundaries, full-capacity roundtrip, role guard, CRC recovery, unknown version, bounds",
-      "PASS X/Y: 65536 signed neutral frames, +100/+183 and -100/-183, fraction, sign, ratio reset, saturation"
-    ],
-    "ota-copy": [
-      "PASS RAM copy: 8 completed erase/page boundaries, initial CRC, mid-read, body mismatch, vector mismatch, min/max bounds",
-      "PASS home {'ram_used': 225656, 'ram_free': 36488, 'ram_calls': 19}",
-      "PASS work {'ram_used': 220444, 'ram_free': 41700, 'ram_calls': 19}",
-      "PASS right {'ram_used': 134212, 'ram_free': 127932, 'ram_calls': 19}",
-      "PASS left {'ram_used': 64860, 'ram_free': 197284, 'ram_calls': 19}",
-      "PASS joystick {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}",
-      "PASS circlepad {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}"
-    ],
-    "ota-r25": [
-      "PASS signed R28 -> R28 role 1 654080 bytes, full transfer + refusal cases",
-      "PASS signed R28 -> R28 role 2 673792 bytes, full transfer + refusal cases",
-      "PASS signed R28 -> R28 role 3 367872 bytes, full transfer + refusal cases",
-      "PASS signed R28 -> R28 role 4 228096 bytes, full transfer + refusal cases",
-      "PASS signed R28 -> R28 role 5 216576 bytes, full transfer + refusal cases",
-      "PASS signed R28 -> R28 role 6 216576 bytes, full transfer + refusal cases"
-    ],
-    "ota-relay": [
-      "PASS production relay: MTU 23/65/247, dropped fragment, retry, security and route, failed reservation rollback and right-hand commit vs mode change"
-    ],
-    "power-r25": [
-      "PASS right-radio-coordination",
-      "PASS right-peer-backoff",
-      "PASS standalone-status",
-      "PASS left-held-mode-switch",
-      "PASS two-receiver-bank-and-mode-chord"
-    ],
-    "r25-window": [
-      "PASS USB protocol, one-use and timeout, DTR, wrong SD, no wipe, dirty, unlock, idle and reservation",
-      "PASS 6 embedded identities, all application bounds, BLE-only halves, reset excluded"
-    ],
-    "relock": [
-      "PASS production authorization: DTR close/open, new request before relock, repeated boundary, unlock race, stale request"
-    ],
-    "right-peer-backoff": [
-      "PASS actual peer lookup backoff 300ms to 5s; completion cannot cause immediate re-query",
-      "PASS stable receiver has no maintenance timer; disconnected/transition and standalone schedules preserved",
-      "PASS new receiver retry reset, independent receiver addresses and connection references"
-    ],
-    "right-radio-coordination": [
-      "PASS unknown-peer boot never scans; cleanup still stops an existing scan; late peer opens a fresh window",
-      "PASS five-second first window; bounded three-second retries continue for a late left half",
-      "PASS successful receiver ACK shuts down companion link and all idle coordination timers",
-      "PASS old-transaction ACK cannot confirm a new request; not-ready ACK reads are paced at 200ms",
-      "PASS HCI start/stop/create/cancel failures recover; no slot release before terminal connection callback",
-      "PASS closed window rejects delayed connection success and expiry during connection creation",
-      "PASS standalone keeps the left connection without idle polling, reconnects, and can return to receiver mode",
-      "PASS both disconnect observer orders recover without closing the peripheral-role receiver/host connection"
-    ],
-    "runtime-r25": [
-      "PASS motion boot, unsigned corruption, torn reads, failed save keeps active value, wear guard, capture dispatch, layer and route guards",
-      "PASS production pointer dispatch, signed packed axes, wheel overrides, peripheral bypass, sensor filter",
-      "PASS production macro + wait + cancel, one/two taps, timeout, slot bound, paired releases",
-      "PASS production single-host fallback, held Game input, return, USB exclusion, cancellation",
-      "PASS simulated sensor I/O, actual PAW code, readback, rollback and write protection"
-    ],
-    "standalone-status": [
-      "PASS actual packet: advertisement-reserved CONNECTING is not a host; primary30B, HID+BAS retained, identity only; all5 slots, invalid packets/stranger rejected, TTL gray",
-      "PASS one legacy advertiser: receiver/host/status/off transitions, closing stop failure, recovery, long name scan response budget",
-      "PASS generated native callbacks only request the system-queue owner; mode fence waits for advertiser stop. RF delivery is unverified."
-    ],
-    "transactions": [
-      "PASS role 1, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS home 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
-      "PASS role 2, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS work 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
-      "PASS role 3, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS right 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse"
-    ],
-    "transport": [
-      "PASS generated transport: reset at RX lock, stale producer/reset, intact new session, full-ring refusal"
-    ],
-    "two-receiver-bank-and-mode-chord": [
-      "PASS two-receiver bank retention; explicit recovery chord; connected/Game immediate input; ownership across layer/connection changes; no-selector timeout"
-    ],
-    "undo": [
-      "PASS undo: 119 single-block transactions, every 256-byte offset, full model, 4096 mutations, bounds and exact rollback"
-    ],
-    "usb": [
-      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
-      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
-      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
-    ],
-    "from-r27": [
-      "PASS signed R27 -> R28 role 1 654080 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R28 role 2 673792 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R28 role 3 367872 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R28 role 4 228096 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R28 role 5 216576 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R28 role 6 216576 bytes, full transfer + refusal cases"
-    ],
-    "usb-authorization": [
-      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
-      "PASS R28 role 1 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
-      "PASS R28 role 2 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
-      "PASS R27 role 1 still requires initial physical unlock and accepts tagged identity afterwards",
-      "PASS R27 role 2 still requires initial physical unlock and accepts tagged identity afterwards",
-      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
-      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
-    ],
-    "default-config": [
-      "PASS home R28 exported configuration matches R27 and R26",
-      "PASS work R28 exported configuration matches R27 and R26",
-      "PASS right R28 exported configuration matches R27 and R26"
-    ]
-  }
+    "hardware_tested": false,
+    "roles": {
+      "home": {
+        "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
+        "kconfig_diff": {
+          "CONFIG_ZMK_DISPLAY_DEDICATED_THREAD_PRIORITY": [
+            "5",
+            "6"
+          ]
+        },
+        "model_init_identical_sha256": "aa3e5bc528003b6cab19ae49507a064fbd847a1e53a3f8b86480e8309c04f60a",
+        "model_export_identical_sha256": "afddc37615d7fc2325461712f93b9a1ead2ea98dc0f43eda64e75590e8acf204",
+        "stack_symbols_unchanged": 23,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ],
+          "saved": [
+            0,
+            0
+          ],
+          "active": [
+            11424,
+            11424
+          ],
+          "undo": [
+            4,
+            4
+          ],
+          "zmk_keymap": [
+            7424,
+            7424
+          ],
+          "host_queue": [
+            3072,
+            3072
+          ],
+          "usb_packets": [
+            1536,
+            1536
+          ],
+          "usb_latest": [
+            72,
+            72
+          ],
+          "usb_submit": [
+            64,
+            64
+          ],
+          "lvgl_heap_mem": [
+            40000,
+            40000
+          ],
+          "buf0": [
+            20160,
+            20160
+          ],
+          "buf32": [
+            2048,
+            2048
+          ],
+          "kv": [
+            344,
+            344
+          ],
+          "kfx": [
+            36,
+            36
+          ]
+        },
+        "before_free": 43144,
+        "after_free": 43144,
+        "gain": 0
+      },
+      "work": {
+        "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
+        "kconfig_diff": {
+          "CONFIG_ZMK_DISPLAY_DEDICATED_THREAD_PRIORITY": [
+            "5",
+            "6"
+          ]
+        },
+        "model_init_identical_sha256": "e04b473b1e62942f8c4f1b56445a1814bfe3aeb725e02a52e0ca7ad3b2936d38",
+        "model_export_identical_sha256": "8142ade669fb75432d4f454ad58c380291c01c2e0cc710f6b7369509f11c37b5",
+        "stack_symbols_unchanged": 23,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ],
+          "saved": [
+            0,
+            0
+          ],
+          "active": [
+            11424,
+            11424
+          ],
+          "undo": [
+            4,
+            4
+          ],
+          "zmk_keymap": [
+            7424,
+            7424
+          ],
+          "host_queue": [
+            3072,
+            3072
+          ],
+          "usb_packets": [
+            1536,
+            1536
+          ],
+          "usb_latest": [
+            72,
+            72
+          ],
+          "usb_submit": [
+            64,
+            64
+          ],
+          "lvgl_heap_mem": [
+            40000,
+            40000
+          ],
+          "buf0": [
+            20160,
+            20160
+          ],
+          "buf32": [
+            2048,
+            2048
+          ],
+          "kv": [
+            344,
+            344
+          ],
+          "kfx": [
+            36,
+            36
+          ]
+        },
+        "before_free": 48356,
+        "after_free": 48356,
+        "gain": 0
+      },
+      "right": {
+        "dts_identical_sha256": "6323f3b42c6dc925df5a2b0401af540158b8e2ba8dbdbdd2ede48cd09355d5aa",
+        "kconfig_diff": {},
+        "model_init_identical_sha256": "e04b473b1e62942f8c4f1b56445a1814bfe3aeb725e02a52e0ca7ad3b2936d38",
+        "model_export_identical_sha256": "8142ade669fb75432d4f454ad58c380291c01c2e0cc710f6b7369509f11c37b5",
+        "stack_symbols_unchanged": 23,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ],
+          "saved": [
+            0,
+            0
+          ],
+          "active": [
+            11424,
+            11424
+          ],
+          "undo": [
+            4,
+            4
+          ],
+          "zmk_keymap": [
+            7424,
+            7424
+          ],
+          "host_queue": [
+            3072,
+            3072
+          ]
+        },
+        "before_free": 127932,
+        "after_free": 127932,
+        "gain": 0
+      },
+      "left": {
+        "dts_identical_sha256": "d9e08d5fb73bae771b8c8808b1f7ffb97bc28874666b25d7def680d53ad9ae86",
+        "kconfig_diff": {},
+        "stack_symbols_unchanged": 16,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ]
+        },
+        "before_free": 197284,
+        "after_free": 197284,
+        "gain": 0
+      },
+      "joystick": {
+        "dts_identical_sha256": "e3e7076f4187fd2114a5ba2609c44b14ab0ddea77facb4c104ea3ea689d8853c",
+        "kconfig_diff": {},
+        "stack_symbols_unchanged": 12,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ]
+        },
+        "before_free": 207108,
+        "after_free": 207108,
+        "gain": 0
+      },
+      "circlepad": {
+        "dts_identical_sha256": "112aeaae96da2bed80e1593152a73e962f6d0552ab8a5f7cb44f633f63e04f15",
+        "kconfig_diff": {},
+        "stack_symbols_unchanged": 12,
+        "size_pairs": {
+          "page_buf": [
+            4,
+            4
+          ],
+          "packet_buf": [
+            256,
+            256
+          ]
+        },
+        "before_free": 207108,
+        "after_free": 207108,
+        "gain": 0
+      }
+    }
+  },
+  "linked_function_tests": {
+    "method": "Unicorn Cortex-M4 executed instruction counts in selected linked functions. No wall-clock measurements. Stubbed activity, uptime, wheel-mode and standalone route query. USB submission worker not started.",
+    "hardware_tested": false,
+    "home": {
+      "r29": {
+        "key_down": 68,
+        "key_exit": 11,
+        "key_up": 59,
+        "pointer_first": 123,
+        "pointer_steady": 121,
+        "usb_key": 181,
+        "usb_consumer": 149,
+        "usb_mouse": 152
+      },
+      "r30": {
+        "key_down": 68,
+        "key_exit": 11,
+        "key_up": 59,
+        "pointer_first": 123,
+        "pointer_steady": 121,
+        "usb_key": 181,
+        "usb_consumer": 149,
+        "usb_mouse": 152
+      }
+    },
+    "work": {
+      "r29": {
+        "key_down": 68,
+        "key_exit": 11,
+        "key_up": 59,
+        "pointer_first": 123,
+        "pointer_steady": 121,
+        "usb_key": 181,
+        "usb_consumer": 149,
+        "usb_mouse": 152
+      },
+      "r30": {
+        "key_down": 68,
+        "key_exit": 11,
+        "key_up": 59,
+        "pointer_first": 123,
+        "pointer_steady": 121,
+        "usb_key": 181,
+        "usb_consumer": 149,
+        "usb_mouse": 152
+      }
+    },
+    "right": {
+      "r29": {
+        "key_down": 46,
+        "key_exit": 11,
+        "key_up": 45,
+        "pointer_first": 125,
+        "pointer_steady": 123
+      },
+      "r30": {
+        "key_down": 46,
+        "key_exit": 11,
+        "key_up": 45,
+        "pointer_first": 125,
+        "pointer_steady": 123
+      }
+    }
+  },
+  "synthetic_heap": {
+    "method": "Linked Cortex-M4 sys_heap functions, fresh aligned arena, synthetic allocation schedules only",
+    "hardware_tested": false,
+    "r29": {
+      "home": {
+        "static_free": 43144,
+        "aligned_arena": 43144,
+        "idle_max": 43056,
+        "draft_max_remaining": 31624,
+        "ota_page_max_remaining": 38952,
+        "one_full_batch_with_draft": 20064,
+        "119_batches_with_draft": 17344,
+        "119_batches_with_draft_and_8192_reserved": 9144,
+        "repeated_cycles": 512,
+        "recovered_max": 43056
+      },
+      "work": {
+        "static_free": 48356,
+        "aligned_arena": 48352,
+        "idle_max": 48264,
+        "draft_max_remaining": 36832,
+        "ota_page_max_remaining": 44160,
+        "one_full_batch_with_draft": 25272,
+        "119_batches_with_draft": 22552,
+        "119_batches_with_draft_and_8192_reserved": 11424,
+        "repeated_cycles": 512,
+        "recovered_max": 48264
+      },
+      "right": {
+        "static_free": 127932,
+        "aligned_arena": 127928,
+        "idle_max": 127840,
+        "draft_max_remaining": 116408,
+        "ota_page_max_remaining": 123736,
+        "one_full_batch_with_draft": 104848,
+        "119_batches_with_draft": 102128,
+        "119_batches_with_draft_and_8192_reserved": 93928,
+        "repeated_cycles": 512,
+        "recovered_max": 127840
+      },
+      "left": {
+        "static_free": 197284,
+        "aligned_arena": 197280,
+        "idle_max": 197184,
+        "ota_page_max_remaining": 193080,
+        "recovered_max": 197184
+      },
+      "joystick": {
+        "static_free": 207108,
+        "aligned_arena": 207104,
+        "idle_max": 207008,
+        "ota_page_max_remaining": 202904,
+        "recovered_max": 207008
+      },
+      "circlepad": {
+        "static_free": 207108,
+        "aligned_arena": 207104,
+        "idle_max": 207008,
+        "ota_page_max_remaining": 202904,
+        "recovered_max": 207008
+      }
+    },
+    "r30": {
+      "home": {
+        "static_free": 43144,
+        "aligned_arena": 43144,
+        "idle_max": 43056,
+        "draft_max_remaining": 31624,
+        "ota_page_max_remaining": 38952,
+        "one_full_batch_with_draft": 20064,
+        "119_batches_with_draft": 17344,
+        "119_batches_with_draft_and_8192_reserved": 9144,
+        "repeated_cycles": 512,
+        "recovered_max": 43056
+      },
+      "work": {
+        "static_free": 48356,
+        "aligned_arena": 48352,
+        "idle_max": 48264,
+        "draft_max_remaining": 36832,
+        "ota_page_max_remaining": 44160,
+        "one_full_batch_with_draft": 25272,
+        "119_batches_with_draft": 22552,
+        "119_batches_with_draft_and_8192_reserved": 11424,
+        "repeated_cycles": 512,
+        "recovered_max": 48264
+      },
+      "right": {
+        "static_free": 127932,
+        "aligned_arena": 127928,
+        "idle_max": 127840,
+        "draft_max_remaining": 116408,
+        "ota_page_max_remaining": 123736,
+        "one_full_batch_with_draft": 104848,
+        "119_batches_with_draft": 102128,
+        "119_batches_with_draft_and_8192_reserved": 93928,
+        "repeated_cycles": 512,
+        "recovered_max": 127840
+      },
+      "left": {
+        "static_free": 197284,
+        "aligned_arena": 197280,
+        "idle_max": 197184,
+        "ota_page_max_remaining": 193080,
+        "recovered_max": 197184
+      },
+      "joystick": {
+        "static_free": 207108,
+        "aligned_arena": 207104,
+        "idle_max": 207008,
+        "ota_page_max_remaining": 202904,
+        "recovered_max": 207008
+      },
+      "circlepad": {
+        "static_free": 207108,
+        "aligned_arena": 207104,
+        "idle_max": 207008,
+        "ota_page_max_remaining": 202904,
+        "recovered_max": 207008
+      }
+    }
+  },
+  "display_pool_replay": {
+    "method": "Replay native LVGL peak requests using the linked Zephyr display pool.\n\nCapture from the 64-bit Linux harness. Recreate the largest live set, in\nallocation order, in a fresh ARM pool, then free it in reverse. This is not a\ntime-ordered heap history or an estimate of physical peak memory usage.\n",
+    "hardware_tested": false,
+    "cases": {
+      "home-36-0-0": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25138,
+        "largest_additional_aligned_block": 11296,
+        "fully_recovered": true
+      },
+      "home-36-0-1": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25138,
+        "largest_additional_aligned_block": 11296,
+        "fully_recovered": true
+      },
+      "home-36-1-0": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25138,
+        "largest_additional_aligned_block": 11296,
+        "fully_recovered": true
+      },
+      "home-36-1-1": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25138,
+        "largest_additional_aligned_block": 11296,
+        "fully_recovered": true
+      },
+      "home-48-0-0": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25131,
+        "largest_additional_aligned_block": 11304,
+        "fully_recovered": true
+      },
+      "home-48-0-1": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25131,
+        "largest_additional_aligned_block": 11304,
+        "fully_recovered": true
+      },
+      "home-48-1-0": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25131,
+        "largest_additional_aligned_block": 11304,
+        "fully_recovered": true
+      },
+      "home-48-1-1": {
+        "pool_size": 40000,
+        "live_requests": 452,
+        "payload": 25131,
+        "largest_additional_aligned_block": 11304,
+        "fully_recovered": true
+      },
+      "work-36-0-0": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-36-0-1": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-36-1-0": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-36-1-1": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-48-0-0": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-48-0-1": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-48-1-0": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      },
+      "work-48-1-1": {
+        "pool_size": 40000,
+        "live_requests": 414,
+        "payload": 23684,
+        "largest_additional_aligned_block": 13064,
+        "fully_recovered": true
+      }
+    }
+  },
+  "rgb565_buffer_checks": {
+    "home-r30": {
+      "sha256_RGB565_36_and_48": "773341bc335617e0c2496c6e2bcf4442dde375261457f7088e8fd4497f135b87",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "home-r30-19": {
+      "sha256_RGB565_36_and_48": "b65c9860c7aa71eea80f39ef4e9e078b8befa82cf4af9105870601326256e3c1",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "home-r30-classic": {
+      "sha256_RGB565_36_and_48": "f048d88b7e7f3398b98ddc99580030f16be7a0904e82e7e6c5124675f61acb00",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "home-r30-classic-19": {
+      "sha256_RGB565_36_and_48": "098fc9f9dcbb94c8f3bed2cc68b41bbec1bf94dd558f3ec5cd580c2356b24f7a",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "work-r30": {
+      "sha256_RGB565_36_and_48": "a0cf8c7fc15b038ee59fb032b1fb3d3eadba523ab4cbceacced692e7de5ae855",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "work-r30-19": {
+      "sha256_RGB565_36_and_48": "ad2bbfe7fab3b5e866f1ba170ad8fb24a34f9611cf580f8d8a332cbbc9b1c7a1",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "work-r30-classic": {
+      "sha256_RGB565_36_and_48": "1b9d5409de70898b631360aa839821f7943a540d8b2e39be91a8b5d899c868ab",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    },
+    "work-r30-classic-19": {
+      "sha256_RGB565_36_and_48": "7e1cd5113bbe7803386af785fe4059ea8ecf6b88bac660dde9fc9f9070a76333",
+      "raw_frames": 300,
+      "GIF_frames": 116,
+      "ms": 9900
+    }
+  },
+  "lvgl_replay": [
+    "PASS home buffer=36 theme=1 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28000/34016",
+    "PASS home buffer=48 theme=1 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28008/34016",
+    "PASS home buffer=36 theme=1 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28000/34016",
+    "PASS home buffer=48 theme=1 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28008/34016",
+    "PASS home buffer=36 theme=0 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28000/34016",
+    "PASS home buffer=48 theme=0 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28008/34016",
+    "PASS home buffer=36 theme=0 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28000/34016",
+    "PASS home buffer=48 theme=0 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=28008/34016",
+    "PASS work buffer=36 theme=1 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=48 theme=1 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=36 theme=1 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=48 theme=1 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=36 theme=0 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=48 theme=0 large=0 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=36 theme=0 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS work buffer=48 theme=0 large=1 checks=1498 peak_local=10051 px trace_local=450478 flushes=143 host_heap=26328/34328",
+    "PASS live by default, no boot writes, saved bars and wide-ball preference on restart",
+    "PASS palette default, all views, two themes, restore, no rewrite, stale, fault and corrupted record",
+    "PASS independent preferences: 16 transitions, reboot, no repeated flash write, stale, failed write, corrupted/unknown keys"
+  ],
+  "updater_simulation": [
+    "PASS signed R29 -> R30 role 1 699648 bytes, full transfer + refusal cases",
+    "PASS signed R29 -> R30 role 2 719360 bytes, full transfer + refusal cases",
+    "PASS signed R29 -> R30 role 3 367872 bytes, full transfer + refusal cases",
+    "PASS signed R29 -> R30 role 4 228096 bytes, full transfer + refusal cases",
+    "PASS signed R29 -> R30 role 5 216576 bytes, full transfer + refusal cases",
+    "PASS signed R29 -> R30 role 6 216576 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 1 699648 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 2 719360 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 3 367872 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 4 228096 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 5 216576 bytes, full transfer + refusal cases",
+    "PASS signed R28 -> R30 role 6 216576 bytes, full transfer + refusal cases",
+    "PASS R30 role 1 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
+    "PASS R30 role 2 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
+    "PASS signed R30 -> R30 role 1 699648 bytes, full transfer + refusal cases",
+    "PASS signed R30 -> R30 role 2 719360 bytes, full transfer + refusal cases",
+    "PASS signed R30 -> R30 role 3 367872 bytes, full transfer + refusal cases",
+    "PASS signed R30 -> R30 role 4 228096 bytes, full transfer + refusal cases",
+    "PASS signed R30 -> R30 role 5 216576 bytes, full transfer + refusal cases",
+    "PASS signed R30 -> R30 role 6 216576 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 1 699648 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 2 719360 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 3 367872 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 4 228096 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 5 216576 bytes, full transfer + refusal cases",
+    "PASS signed R26 -> R30 role 6 216576 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 1 699648 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 2 719360 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 3 367872 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 4 228096 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 5 216576 bytes, full transfer + refusal cases",
+    "PASS signed R27 -> R30 role 6 216576 bytes, full transfer + refusal cases"
+  ],
+  "clients": {
+    "node_tests_passed": 152,
+    "update_tests_passed": 31,
+    "mock_mac_tests_passed": 5,
+    "identical_web_assets": 116,
+    "home_work_ota": "simulated Android USB, including drop-ack for Work",
+    "hardware_tested": false
+  },
+  "limitations": "Host simulation and linked Cortex-M4 function tests only. Not a hardware latency, radio, peak RAM, pairing, or upgrade guarantee."
 }

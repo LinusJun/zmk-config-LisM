@@ -1,0 +1,12 @@
+/artifacts/*
+!/artifacts/*-build.json
+/workspace/
+/deps/
+__pycache__/
+*.pyc
+.DS_Store
+*.pem
+*.jks
+*.keystore
+*.p12
+.env

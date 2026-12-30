@@ -5,14 +5,14 @@ from source_util import replace
 def install(folder, root):
     palette = root/'src/ble_route/palette.h'
     colors = {
-        'MOD_ACTIVE':'LISM_WHITE','MOD_INACTIVE':'0x737e90',
-        'MOD_CAPS_WORD':'LISM_WHITE','MOD_SEPARATOR':'0x323b48',
+        'MOD_ACTIVE':'0xffdf39','MOD_INACTIVE':'0x737e90',
+        'MOD_CAPS_WORD':'0xff9237','MOD_SEPARATOR':'0x323b48',
         'WPM_BAR_ACTIVE':'0xa6b8cf','WPM_BAR_INACTIVE':'0x20252b',
         'WPM_TEXT':'LISM_WHITE','LAYER_TEXT':'LISM_WHITE',
         'LAYER_DOT_ACTIVE':'LISM_WHITE','LAYER_DOT_INACTIVE':'0x353e4a',
         'USB_ACTIVE_BG':'0x26303b','USB_INACTIVE_BG':'0x545f70',
         'BLE_ACTIVE_BG':'0x26303b','BLE_INACTIVE_BG':'0x545f70',
-        'OUTPUT_ACTIVE_TEXT':'LISM_WHITE','SLOT_ACTIVE_BG':'0x3c4859',
+        'OUTPUT_ACTIVE_TEXT':'LISM_WHITE','SLOT_ACTIVE_BG':'0x273547',
         'SLOT_INACTIVE_BG':'0x141a22','SLOT_TEXT':'0x929eaf',
     }
     h = folder/'display_colors.h'
@@ -63,15 +63,20 @@ void lism_wpm_recolor(void) {
 void lism_output_recolor(void) {
     output_cache_valid=false;
 }''',
-        ('static void set_slot_active(lv_obj_t *slot, bool active) {','''static void set_slot_active(lv_obj_t *slot, bool active) {
+        ('static void set_slot_active(lv_obj_t *slot, bool active) {','''static void set_slot_active(lv_obj_t *slot, bool active, unsigned index) {
     lv_obj_t *label=lv_obj_get_child(slot,0);
-    if (label) lv_obj_set_style_text_color(label,lv_color_hex(!lism_vivid?0x000000:
-        active?DISPLAY_COLOR_OUTPUT_ACTIVE_TEXT:DISPLAY_COLOR_SLOT_TEXT),0);'''),
+    if (label) lv_obj_set_style_text_color(label,lv_color_hex(active?lism_slot_ink(index):
+        LISM_PAINT(0x000000,DISPLAY_COLOR_SLOT_TEXT)),0);'''
+        ),
+        ('set_slot_active(widget->slots[i],false);','set_slot_active(widget->slots[i],false,i);'),
+        ('set_slot_active(widget->slots[i], (i == active_profile_index));',
+         'set_slot_active(widget->slots[i], (i == active_profile_index),i);'),
+        ('lv_color_hex(DISPLAY_COLOR_SLOT_ACTIVE_BG)','lv_color_hex(LISM_PAINT(0x243849,DISPLAY_COLOR_SLOT_ACTIVE_BG))'),
         ('            set_ble_btn_state(widget->ble_btn,true);','''            set_ble_btn_state(widget->ble_btn,true);
-            set_slot_active(widget->slots[remote.profile],true);'''))
+            set_slot_active(widget->slots[remote.profile],true,remote.profile);'''))
 
     # The receiver reports whether the selected BLE slot is available, paired
-    # or online. Standalone mode keeps its own independently green slot.
+    # or online. Standalone mode keeps a green BLE label and slot outline.
     from source_util import function
     f=folder/'output.c'
     s=f.read_text()
@@ -87,6 +92,8 @@ void lism_output_recolor(void) {
         '''lv_obj_set_style_bg_color(widget->ble_btn,lv_color_hex(LISM_STATUS_GREEN),0);
             if(lism_vivid){
                 lv_obj_set_style_text_color(lv_obj_get_child(widget->ble_btn,0),lv_color_black(),0);
-                lv_obj_set_style_text_color(lv_obj_get_child(widget->slots[remote.profile],0),lv_color_black(),0);
             }''')
+    s=replace(s,'lv_obj_set_style_bg_color(widget->slots[remote.profile],lv_color_hex(LISM_STATUS_GREEN),0);',
+        '''lv_obj_set_style_border_color(widget->slots[remote.profile],lv_color_hex(LISM_STATUS_GREEN),0);
+            lv_obj_set_style_border_width(widget->slots[remote.profile],1,0);''')
     f.write_text(s)

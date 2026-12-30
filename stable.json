@@ -1,0 +1,54 @@
+{
+  "name": "LisM Studio R30",
+  "status": "current stable baseline selected by user",
+  "date": "2026-12-31",
+  "build": "1977a927ec4a04b1",
+  "firmware_source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
+  "source_zip_sha256": "53a4be33bf57d4095a9308d815b2050e568486b41d677cbe77801df5a42cd211",
+  "apk_sha256": "61c4746725fe42b54de67f256570de190a54b0e3364004e05f33fa43b2458e15",
+  "complete_zip_sha256": "ef2f20f9c9efb81f9423f02813b1dcf1346d2fe2560d5702e8755a3c7a7a75a2",
+  "branch": "codex/lism-studio-r30-stable",
+  "user_verified": [
+    "Firmware upgrade via Android app over USB succeeded."
+  ],
+  "hardware_scope": "Receiver role and number of devices were not specified. No end-to-end latency, battery, stack high-water mark or long-term wireless certification.",
+  "software_checks": "Original software reports are preserved as generated.",
+  "images": [
+    {
+      "role": "home",
+      "file": "home-r30-1977a927ec4a04b1.uf2",
+      "size": 1399296,
+      "sha256": "50a530aa0a5d959a3a45cba18c6cf1510febde55bbe18a59dc5623642c38a92b"
+    },
+    {
+      "role": "work",
+      "file": "work-r30-1977a927ec4a04b1.uf2",
+      "size": 1438720,
+      "sha256": "10d824d8debc3140b70d70583f7485460219e413215ec355599dc2326439ff38"
+    },
+    {
+      "role": "right",
+      "file": "right-r30-1977a927ec4a04b1.uf2",
+      "size": 735744,
+      "sha256": "b7e34e93f203f489c1d14f6038d1b4ee90cfa7ed7f071fa1513824ae3131dc84"
+    },
+    {
+      "role": "left",
+      "file": "left-r30-1977a927ec4a04b1.uf2",
+      "size": 456192,
+      "sha256": "53659ee74876a42926517d1c465e30579f0a64dac90e5244d91210791f8583cd"
+    },
+    {
+      "role": "joystick",
+      "file": "joystick-r30-1977a927ec4a04b1.uf2",
+      "size": 433152,
+      "sha256": "43b2dd92f757a5f976cb9d1370ca92253edb1d4f9087b778118a9789fac91aae"
+    },
+    {
+      "role": "circlepad",
+      "file": "circlepad-r30-1977a927ec4a04b1.uf2",
+      "size": 433152,
+      "sha256": "cacc7db4e7d9d86b3a5ca98f0fb901e0004b0f3600054537fa01f408b6bf19c7"
+    }
+  ]
+}

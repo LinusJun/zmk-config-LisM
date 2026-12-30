@@ -45,6 +45,7 @@ static inline uint64_t kv_step(struct kv_frame *f, const struct kv_input *in, bo
     return old ^ f->shown;
 }
 struct kv_layout {
+    uint64_t via; /* Keys that hold the current layer from the base map. */
     uint32_t revision, layers;
     uint8_t modules, active_layer;
     char names[KV_BODY][5], title[10];

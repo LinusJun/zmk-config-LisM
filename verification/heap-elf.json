@@ -1,30 +1,30 @@
 {
   "method": "Linked Cortex-M4 sys_heap functions, fresh aligned arena, synthetic allocation schedules only",
   "hardware_tested": false,
-  "r27": {
+  "r29": {
     "home": {
-      "static_free": 36488,
-      "aligned_arena": 36488,
-      "idle_max": 36400,
-      "draft_max_remaining": 24968,
-      "ota_page_max_remaining": 32296,
-      "one_full_batch_with_draft": 13408,
-      "119_batches_with_draft": 10584,
-      "119_batches_with_draft_and_8192_reserved": 2424,
+      "static_free": 43144,
+      "aligned_arena": 43144,
+      "idle_max": 43056,
+      "draft_max_remaining": 31624,
+      "ota_page_max_remaining": 38952,
+      "one_full_batch_with_draft": 20064,
+      "119_batches_with_draft": 17344,
+      "119_batches_with_draft_and_8192_reserved": 9144,
       "repeated_cycles": 512,
-      "recovered_max": 36400
+      "recovered_max": 43056
     },
     "work": {
-      "static_free": 41700,
-      "aligned_arena": 41696,
-      "idle_max": 41608,
-      "draft_max_remaining": 30176,
-      "ota_page_max_remaining": 37504,
-      "one_full_batch_with_draft": 18616,
-      "119_batches_with_draft": 11424,
-      "119_batches_with_draft_and_8192_reserved": 7584,
+      "static_free": 48356,
+      "aligned_arena": 48352,
+      "idle_max": 48264,
+      "draft_max_remaining": 36832,
+      "ota_page_max_remaining": 44160,
+      "one_full_batch_with_draft": 25272,
+      "119_batches_with_draft": 22552,
+      "119_batches_with_draft_and_8192_reserved": 11424,
       "repeated_cycles": 512,
-      "recovered_max": 41608
+      "recovered_max": 48264
     },
     "right": {
       "static_free": 127932,
@@ -60,30 +60,30 @@
       "recovered_max": 207008
     }
   },
-  "r28": {
+  "r30": {
     "home": {
-      "static_free": 36488,
-      "aligned_arena": 36488,
-      "idle_max": 36400,
-      "draft_max_remaining": 24968,
-      "ota_page_max_remaining": 32296,
-      "one_full_batch_with_draft": 13408,
-      "119_batches_with_draft": 10584,
-      "119_batches_with_draft_and_8192_reserved": 2424,
+      "static_free": 43144,
+      "aligned_arena": 43144,
+      "idle_max": 43056,
+      "draft_max_remaining": 31624,
+      "ota_page_max_remaining": 38952,
+      "one_full_batch_with_draft": 20064,
+      "119_batches_with_draft": 17344,
+      "119_batches_with_draft_and_8192_reserved": 9144,
       "repeated_cycles": 512,
-      "recovered_max": 36400
+      "recovered_max": 43056
     },
     "work": {
-      "static_free": 41700,
-      "aligned_arena": 41696,
-      "idle_max": 41608,
-      "draft_max_remaining": 30176,
-      "ota_page_max_remaining": 37504,
-      "one_full_batch_with_draft": 18616,
-      "119_batches_with_draft": 11424,
-      "119_batches_with_draft_and_8192_reserved": 7584,
+      "static_free": 48356,
+      "aligned_arena": 48352,
+      "idle_max": 48264,
+      "draft_max_remaining": 36832,
+      "ota_page_max_remaining": 44160,
+      "one_full_batch_with_draft": 25272,
+      "119_batches_with_draft": 22552,
+      "119_batches_with_draft_and_8192_reserved": 11424,
       "repeated_cycles": 512,
-      "recovered_max": 41608
+      "recovered_max": 48264
     },
     "right": {
       "static_free": 127932,

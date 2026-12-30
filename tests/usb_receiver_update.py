@@ -102,7 +102,7 @@ int main(void){
     not_idle=true;assert(request(OTA_APPLY)==-EBUSY);not_idle=false;
     assert(!core && !apply && !request(OTA_APPLY) && boot_reserved && apply==1);
     assert(request(OTA_APPLY)==-EBUSY && apply==1 && !core);
-    printf("PASS R28 role %d locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY\n",OTA_ROLE);
+    printf("PASS R30 role %d locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY\n",OTA_ROLE);
 #endif
 }
 '''

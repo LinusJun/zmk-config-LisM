@@ -1,0 +1,64 @@
+{
+  "home": {
+    "blocks": 2733,
+    "min_address": "0x27000",
+    "exclusive_end": "0xd1d00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|home|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "work": {
+    "blocks": 2810,
+    "min_address": "0x27000",
+    "exclusive_end": "0xd6a00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|work|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "right": {
+    "blocks": 1437,
+    "min_address": "0x27000",
+    "exclusive_end": "0x80d00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|right|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "left": {
+    "blocks": 891,
+    "min_address": "0x27000",
+    "exclusive_end": "0x5eb00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|left|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "joystick": {
+    "blocks": 846,
+    "min_address": "0x27000",
+    "exclusive_end": "0x5be00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|joystick|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "circlepad": {
+    "blocks": 846,
+    "min_address": "0x27000",
+    "exclusive_end": "0x5be00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false,
+    "identity": "LISMFW1|xiao_ble|circlepad|30|1977a927ec4a04b1|27000|e4000|ble1|END"
+  },
+  "reset": {
+    "blocks": 232,
+    "min_address": "0x27000",
+    "exclusive_end": "0x35800",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false
+  }
+}

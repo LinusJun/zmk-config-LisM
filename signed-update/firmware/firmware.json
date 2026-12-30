@@ -1,0 +1,51 @@
+{
+  "release": {
+    "format": 1,
+    "product": "linus-lism",
+    "board": "xiao_ble",
+    "compat": 1,
+    "version": 30,
+    "build": "1977a927ec4a04b1",
+    "date": "2026-12-31",
+    "notes": "Home 和 Work 新增多彩泼墨、同步中央弹字、顶栏同款键盘字体、彩色状态和五档高亮。已在 R28 或 R29 的左右手和摇杆无需更新。",
+    "files": [
+      {
+        "role": "home",
+        "file": "home-r30-1977a927ec4a04b1.uf2",
+        "size": 1399296,
+        "sha256": "50a530aa0a5d959a3a45cba18c6cf1510febde55bbe18a59dc5623642c38a92b"
+      },
+      {
+        "role": "work",
+        "file": "work-r30-1977a927ec4a04b1.uf2",
+        "size": 1438720,
+        "sha256": "10d824d8debc3140b70d70583f7485460219e413215ec355599dc2326439ff38"
+      },
+      {
+        "role": "right",
+        "file": "right-r30-1977a927ec4a04b1.uf2",
+        "size": 735744,
+        "sha256": "b7e34e93f203f489c1d14f6038d1b4ee90cfa7ed7f071fa1513824ae3131dc84"
+      },
+      {
+        "role": "left",
+        "file": "left-r30-1977a927ec4a04b1.uf2",
+        "size": 456192,
+        "sha256": "53659ee74876a42926517d1c465e30579f0a64dac90e5244d91210791f8583cd"
+      },
+      {
+        "role": "joystick",
+        "file": "joystick-r30-1977a927ec4a04b1.uf2",
+        "size": 433152,
+        "sha256": "43b2dd92f757a5f976cb9d1370ca92253edb1d4f9087b778118a9789fac91aae"
+      },
+      {
+        "role": "circlepad",
+        "file": "circlepad-r30-1977a927ec4a04b1.uf2",
+        "size": 433152,
+        "sha256": "cacc7db4e7d9d86b3a5ca98f0fb901e0004b0f3600054537fa01f408b6bf19c7"
+      }
+    ]
+  },
+  "signature": "lSoUF1tlErbO4yzLlLYPHucrZBT61nqvms7XMlh7rCwjSzYwbZYVDuEm/OZ7xHErK8HqCyx4TRnzz9Nx5jvf/Q=="
+}

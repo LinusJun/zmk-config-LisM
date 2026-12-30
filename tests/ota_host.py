@@ -1,4 +1,4 @@
-"""Replay actual R26, R27 and R28 update code on a memory-backed external flash.
+"""Replay actual R26, R27, R28, R29 and R30 update code on a memory-backed external flash.
 The board control, timer and NVMC are simulated. The mbedTLS sources, signed
 applications, verifier, transfer state machine and authorization handoff are real.
 Run in the pinned build container with /deps:ro and /ota:ro from dist/update/ota.
@@ -10,9 +10,11 @@ sys.path.insert(0,str(root/'source/tools'))
 from source_util import function
 prior='--from-r26' in sys.argv
 r27='--from-r27' in sys.argv
-assert not (prior and r27)
-# The OTA verifier and flash writer are byte-identical to R27.
-if r27:
+r28='--from-r28' in sys.argv
+r29='--from-r29' in sys.argv
+assert sum((prior,r27,r28,r29))<=1
+# The OTA verifier and flash writer are byte-identical to R27, R28 and R29.
+if r27 or r28 or r29:
  import hashlib
  for name in ('self_update.c','issuer.h','ota.h'):
   assert hashlib.sha256((root/'source/src/ota'/name).read_bytes()).hexdigest()=={'self_update.c': 'b4c729f4567be871ae7eaf6d56cea07527d2ae1108882d5e495c9b17898b51d7', 'issuer.h': 'f3c2472e32a2630a4a563dcfabd956bd39ea1f6326655878160518d5d8b366d8', 'ota.h': '3242f28a988787d9fa899c0efd4e79d92a17f9b7e63230ab832721474a3eda81'}[name]
@@ -134,13 +136,19 @@ static void trial(char *path,int role){
  assert(!request(OTA_PROBE,0,NULL,0));sys_put_le32(nonce,q+2);
  assert(!request(OTA_BEGIN,0,file,128));assert(!request(OTA_ABORT,0,NULL,0));
  assert(request(OTA_DATA,0,file+128,256)==-ESTALE);
- assert(file[9]==28);
+ assert(file[9]==30);
 #if PRIOR
  static const uint8_t prior_id[8]={0xfe,0xaf,0xcf,0x8c,0x66,0x80,0xab,0xf3};
  LISM_WEB_RELEASE=26;memcpy(build8,prior_id,8);
 #elif FROM27
  static const uint8_t prior_id[8]={0x17,0x99,0x3a,0x66,0xbf,0x95,0xef,0x5b};
  LISM_WEB_RELEASE=27;memcpy(build8,prior_id,8);
+#elif FROM28
+ static const uint8_t prior_id[8]={0x42,0x70,0x7b,0x29,0xa4,0x9e,0x07,0x8b};
+ LISM_WEB_RELEASE=28;memcpy(build8,prior_id,8);
+#elif FROM29
+ static const uint8_t prior_id[8]={0xc8,0x4f,0xb6,0xef,0x05,0xe2,0x4c,0xe5};
+ LISM_WEB_RELEASE=29;memcpy(build8,prior_id,8);
 #endif
  assert(!request(OTA_PROBE,0,NULL,0));sys_put_le32(nonce,q+2);
  assert(!request(OTA_BEGIN,0,file,128));
@@ -172,14 +180,14 @@ static void trial(char *path,int role){
  now+=120001;assert(request(OTA_ABORT,0,NULL,0)==-EBUSY && page_buf && !stage_check());
  release_page(); /* reset boundary */
 #endif
- printf("PASS signed R%d -> R28 role %d %u bytes, full transfer + refusal cases\n",PRIOR?26:(FROM27?27:28),role,written);
+ printf("PASS signed R%d -> R30 role %d %u bytes, full transfer + refusal cases\n",PRIOR?26:(FROM27?27:(FROM28?28:(FROM29?29:30))),role,written);
 }
 int main(int argc,char **argv){assert(argc==7);for(int i=1;i<=6;i++)trial(argv[i],i);}
 """
-name='r26-to-r28-host' if prior else 'r27-to-r28-host' if r27 else 'r28-ota-host'
+name='r26-to-r30-host' if prior else 'r27-to-r30-host' if r27 else 'r28-to-r30-host' if r28 else 'r29-to-r30-host' if r29 else 'r30-ota-host'
 (v/(name+'.c')).write_text(code)
 binary=v/name
-subprocess.run(['cc','-DFROM27='+str(int(r27)),'-DPRIOR='+str(int(prior)),'-O2','-DMBEDTLS_PSA_P256M_DRIVER_ENABLED','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-fsanitize=undefined,address','-fno-pie','-no-pie',
+subprocess.run(['cc','-DFROM29='+str(int(r29)),'-DFROM28='+str(int(r28)),'-DFROM27='+str(int(r27)),'-DPRIOR='+str(int(prior)),'-O2','-DMBEDTLS_PSA_P256M_DRIVER_ENABLED','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-fsanitize=undefined,address','-fno-pie','-no-pie',
     '-I'+str(src),'-I'+str(lib/'include'),'-I'+str(lib/'library'),'-I'+str(p256), str(v/(name+'.c')),
     str(p256/'p256-m.c'),str(lib/'library/sha256.c'),str(lib/'library/platform_util.c'),'-o',str(binary)],check=True)
 if '--compile-only' not in sys.argv:

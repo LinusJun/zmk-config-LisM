@@ -17,6 +17,11 @@ extern bool lism_vivid;
 #define LISM_BLE_ONLINE_INK 0x87ceeb
 #define LISM_USB_ACTIVE_INK 0xff9f43
 #define LISM_GREEN  0x00cc66
+/* Current profile only. The radio status is shown separately by BLE. */
+static inline uint32_t lism_slot_ink(unsigned slot) {
+    static const uint32_t colors[]={0x66ceff,0x53f2ae,0xffdf56,0xff89b6,0xc5a3ff};
+    return slot<5 ? colors[slot] : 0xffffff;
+}
 #define LISM_WHITE  0xffffff
 #define LISM_SUBTLE LISM_PAINT(0x3b527c,0x737e90)
 #define LISM_RULE   LISM_PAINT(0x606060,0x323b48)

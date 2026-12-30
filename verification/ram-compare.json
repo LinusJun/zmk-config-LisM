@@ -1,16 +1,32 @@
 {
-  "prior": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
-  "current": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+  "prior": "c84fb6ef05e24ce5fb4c7e3a8576594d7982a7e3d08769d48980f2bb750316a4",
+  "current": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
   "changed_source": [
-    "source/src/studio/config.c",
-    "source/studio_release.txt"
+    "source/config/ble-home.conf",
+    "source/config/ble-work.conf",
+    "source/src/ble_route/keyview_draw.inc",
+    "source/src/ble_route/keyview_fx.inc",
+    "source/src/ble_route/keyview_gridnik.inc",
+    "source/src/ble_route/keyview_splash.inc",
+    "source/src/ble_route/palette.h",
+    "source/src/prospector_lock_indicators.c",
+    "source/studio_release.txt",
+    "source/tools/keyview_gridnik.py",
+    "source/tools/keyview_splash.py",
+    "source/tools/prepare_palette.py"
   ],
   "hardware_tested": false,
   "roles": {
     "home": {
       "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
-      "kconfig_diff": {},
+      "kconfig_diff": {
+        "CONFIG_ZMK_DISPLAY_DEDICATED_THREAD_PRIORITY": [
+          "5",
+          "6"
+        ]
+      },
       "model_init_identical_sha256": "aa3e5bc528003b6cab19ae49507a064fbd847a1e53a3f8b86480e8309c04f60a",
+      "model_export_identical_sha256": "afddc37615d7fc2325461712f93b9a1ead2ea98dc0f43eda64e75590e8acf204",
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [
@@ -58,22 +74,36 @@
           40000
         ],
         "buf0": [
-          26880,
-          26880
+          20160,
+          20160
         ],
         "buf32": [
           2048,
           2048
+        ],
+        "kv": [
+          344,
+          344
+        ],
+        "kfx": [
+          36,
+          36
         ]
       },
-      "before_free": 36488,
-      "after_free": 36488,
+      "before_free": 43144,
+      "after_free": 43144,
       "gain": 0
     },
     "work": {
       "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
-      "kconfig_diff": {},
+      "kconfig_diff": {
+        "CONFIG_ZMK_DISPLAY_DEDICATED_THREAD_PRIORITY": [
+          "5",
+          "6"
+        ]
+      },
       "model_init_identical_sha256": "e04b473b1e62942f8c4f1b56445a1814bfe3aeb725e02a52e0ca7ad3b2936d38",
+      "model_export_identical_sha256": "8142ade669fb75432d4f454ad58c380291c01c2e0cc710f6b7369509f11c37b5",
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [
@@ -121,22 +151,31 @@
           40000
         ],
         "buf0": [
-          26880,
-          26880
+          20160,
+          20160
         ],
         "buf32": [
           2048,
           2048
+        ],
+        "kv": [
+          344,
+          344
+        ],
+        "kfx": [
+          36,
+          36
         ]
       },
-      "before_free": 41700,
-      "after_free": 41700,
+      "before_free": 48356,
+      "after_free": 48356,
       "gain": 0
     },
     "right": {
       "dts_identical_sha256": "6323f3b42c6dc925df5a2b0401af540158b8e2ba8dbdbdd2ede48cd09355d5aa",
       "kconfig_diff": {},
       "model_init_identical_sha256": "e04b473b1e62942f8c4f1b56445a1814bfe3aeb725e02a52e0ca7ad3b2936d38",
+      "model_export_identical_sha256": "8142ade669fb75432d4f454ad58c380291c01c2e0cc710f6b7369509f11c37b5",
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [

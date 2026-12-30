@@ -1,0 +1,25 @@
+{
+  "target": "left",
+  "file": "LisM_BLE_Left_4waystick.uf2",
+  "sha256": "53659ee74876a42926517d1c465e30579f0a64dac90e5244d91210791f8583cd",
+  "size": 456192,
+  "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
+  "pins": {
+    "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
+    "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
+    "zephyr": "10ba6d0cb38bc3d258775d27982f707599320085",
+    "prospector-zmk-module": "ed98221f3b52b7066dbb10ba3af8a29150b93a5a",
+    "zmk-driver-paw3222": "df652881be2520bde4f64ab6ca35e4c5708f4f9b",
+    "zmk-rgbled-widget": "e6b467792a1dabef8cfa5c9fd26bfefc9c16662b",
+    "zmk-feature-charge-indicator": "f0d311ed7804cda0e5837ef902f0419aeace4a88"
+  },
+  "hardware_tested": false,
+  "uf2_bounds": {
+    "blocks": 891,
+    "min_address": "0x27000",
+    "exclusive_end": "0x5eb00",
+    "legacy_settings_written": false,
+    "studio_storage_written": false,
+    "bootloader_erase_verified": false
+  }
+}

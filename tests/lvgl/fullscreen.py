@@ -55,7 +55,7 @@ code+=part(out,'static void set_usb_btn_state','static void update_output_widget
 code+=part(out,'static lv_obj_t *create_toggle_btn','int zmk_widget_output_init')
 code+=part(fixture,'static void flush','static void check_modules')
 code+=r'''
-static lv_obj_t *dots[8], *mods[6];
+static lv_obj_t *dots[8], *mods[6], *slots[5];
 static void decorate(lv_obj_t *screen,lv_obj_t *w){
     const char *titles[6]={"GUI","ALT","CTL","SFT","CAP","NUM"};
     lv_obj_t *row=rect(screen,10,8,260,24,0);
@@ -68,11 +68,11 @@ static void decorate(lv_obj_t *screen,lv_obj_t *w){
     lv_obj_t *bar=rect(screen,10,130,260,6,0);
 '''
 code+=part(dot,'    int dot_width','    sys_slist_append').replace('widget->dots','dots').replace('widget->obj','bar')
-code+='    lv_obj_t *output=rect(screen,148,170,116,62,0);lv_obj_t *usb_btn,*ble_btn,*slots[5];\n'
+code+='    lv_obj_t *output=rect(screen,148,170,116,62,0);lv_obj_t *usb_btn,*ble_btn;\n'
 code+=part(out,'    widget->usb_btn = create_toggle_btn','    if (sys_slist_is_empty').replace('widget->obj','output').replace('widget->','')
 code+=r'''
     set_usb_btn_state(usb_btn,home);set_ble_btn_state(ble_btn,!home);
-    for(int i=0;i<5;i++)set_slot_active(slots[i],!i);
+    for(int i=0;i<5;i++)set_slot_active(slots[i],!i,i);
     lv_obj_set_style_text_color(mods[5],lv_color_hex(COLOR_NUM_ACTIVE),0);
     lism_ble_display_create(screen,w,bar,output);
 }

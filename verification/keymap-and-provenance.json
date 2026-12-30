@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+  "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
   "home_work_right_equal_r25": {
     "home": true,
     "work": true,
@@ -15,9 +15,9 @@
     {
       "target": "home",
       "file": "LisM_BLE_Prospector169_HOME_Joysticks.uf2",
-      "sha256": "953215a14f87c399e97617d10413d579d0ee131dfd9c0f92ad39aad78874f5b7",
-      "size": 1308160,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "sha256": "50a530aa0a5d959a3a45cba18c6cf1510febde55bbe18a59dc5623642c38a92b",
+      "size": 1399296,
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -29,9 +29,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 2555,
+        "blocks": 2733,
         "min_address": "0x27000",
-        "exclusive_end": "0xc6b00",
+        "exclusive_end": "0xd1d00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -40,9 +40,9 @@
     {
       "target": "work",
       "file": "LisM_BLE_Prospector169_WORK_KeyboardOnly.uf2",
-      "sha256": "6dea0554df590773f0c3024984589bb8156ec98c7b39cdcc78f868dedda78ab3",
-      "size": 1347584,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "sha256": "10d824d8debc3140b70d70583f7485460219e413215ec355599dc2326439ff38",
+      "size": 1438720,
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -54,9 +54,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 2632,
+        "blocks": 2810,
         "min_address": "0x27000",
-        "exclusive_end": "0xcb800",
+        "exclusive_end": "0xd6a00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -65,9 +65,9 @@
     {
       "target": "right",
       "file": "LisM_BLE_Right_Trackball_Standalone.uf2",
-      "sha256": "facc0e818b00fd45bf35405793f0fd2f4f2d4e2577d786966e0e9221c8cd003f",
+      "sha256": "b7e34e93f203f489c1d14f6038d1b4ee90cfa7ed7f071fa1513824ae3131dc84",
       "size": 735744,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -90,9 +90,9 @@
     {
       "target": "left",
       "file": "LisM_BLE_Left_4waystick.uf2",
-      "sha256": "77bf1a796afabff4be83275d1b0580eeebabff422a9f53791609bfc29438abc9",
+      "sha256": "53659ee74876a42926517d1c465e30579f0a64dac90e5244d91210791f8583cd",
       "size": 456192,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -117,7 +117,7 @@
       "file": "OPTIONAL_settings_reset_XIAO_nRF52840.uf2",
       "sha256": "a02567e9fec6104effdd27dd499377524f54ae035c318064902cbf35d1fb1af6",
       "size": 118784,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -140,9 +140,9 @@
     {
       "target": "joystick",
       "file": "LisM_BLE_JP19.uf2",
-      "sha256": "1ab7ce82a3f07de8b65fe30e906107c889d295d6e8fa6690fc7881db2aaf345d",
+      "sha256": "43b2dd92f757a5f976cb9d1370ca92253edb1d4f9087b778118a9789fac91aae",
       "size": 433152,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -165,9 +165,9 @@
     {
       "target": "circlepad",
       "file": "LisM_BLE_CirclePad.uf2",
-      "sha256": "954a24be26259f0991827ff85ed3ea7963fad220fc4c335077d7b5ee19f87e0c",
+      "sha256": "cacc7db4e7d9d86b3a5ca98f0fb901e0004b0f3600054537fa01f408b6bf19c7",
       "size": 433152,
-      "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
+      "source_sha256": "1977a927ec4a04b1e73ffb72363c376f9ac174bd05f75de0ea86b67ceed6b4c0",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",

@@ -1,0 +1,1326 @@
+{
+  "method": "Recompile selected TUs with -fstack-usage in /tmp using their build flags.\nMeasures single C frames, not high-water marks or nested call chains.",
+  "hardware_tested": false,
+  "roles": {
+    "home": {
+      "output.c": [
+        {
+          "function": "update_output_widget",
+          "bytes": 56,
+          "kind": "static"
+        },
+        {
+          "function": "set_usb_btn_state",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "set_ble_btn_state",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_widget_output_init",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "set_slot_active",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_output_refresh",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "endpoint_changed_listener",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "create_toggle_btn",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "ble_active_profile_changed_listener",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lv_obj_set_style_pad_all.constprop",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "output_refresh_work",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_widget_output_obj",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_output_recolor",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "game_hold.c": [
+        {
+          "function": "lism_game_binding",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "load_game",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_overlay",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_control",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "schedule",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "timeout",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "clear",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "valid_pair",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "layer_changed",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_forget_taps",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_idle",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_reset",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_source_gone",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "plus.c": [
+        {
+          "function": "sync_worker",
+          "bytes": 80,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_control",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "send_layer",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_changed",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "profile_work",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "automatic",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_done",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "peer_down",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "layer_worker",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "lism_peer_changed.part.0",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "policy_event",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "layer_indicator",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_activity",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_backlight",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_apply_route",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_profile_manual",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_peer_changed",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "event_manager.c": [
+        {
+          "function": "zmk_event_manager_handle_from",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_raise_after",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_raise_at",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_raise",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_release",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "input_listener.c": [
+        {
+          "function": "apply_config.constprop",
+          "bytes": 56,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler.part.0",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_0",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_1",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_2",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_3",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_4",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "hog.c": [
+        {
+          "function": "host_send",
+          "bytes": 160,
+          "kind": "static"
+        },
+        {
+          "function": "host_enqueue",
+          "bytes": 64,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_purge",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_mouse_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_consumer_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "host_disconnected",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "write_hids_leds_report",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_report_ref",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_report_map",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_info",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_connection_idle",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "write_ctrl_point",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "host_complete",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "host_pop",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_keyboard_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_consumer_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_mouse_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_idle",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "input_ccc_changed",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_init",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "host_kick",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "host_cancel_inflight",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "k_mutex_lock.constprop.isra",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "k_mutex_unlock.constprop.isra",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_keyboard_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_consumer_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_mouse_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "usb_hid.c": [
+        {
+          "function": "zmk_usb_hid_send_report",
+          "bytes": 88,
+          "kind": "static"
+        },
+        {
+          "function": "usb_snapshot_send",
+          "bytes": 64,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_transport_status",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_init",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "set_report_cb",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "get_report_cb",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_prepare_dma",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "usb_append",
+          "bytes": 12,
+          "kind": "static"
+        },
+        {
+          "function": "usb_invalidate_locked",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_protocol_changed",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_keyboard_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_consumer_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_mouse_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "usb_new_generation",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "usb_snapshot_kick",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "in_ready_cb",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_dma_current",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "display.c": [
+        {
+          "function": "refresh",
+          "bytes": 448,
+          "kind": "static"
+        },
+        {
+          "function": "kv_draw",
+          "bytes": 360,
+          "kind": "static"
+        },
+        {
+          "function": "kv_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "kv_text",
+          "bytes": 128,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_display_create",
+          "bytes": 80,
+          "kind": "static"
+        },
+        {
+          "function": "kv_legend",
+          "bytes": 56,
+          "kind": "static"
+        },
+        {
+          "function": "icon_tint",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "kv_panel",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "box",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "label",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "kv_tile",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "kv_via",
+          "bytes": 12,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "kv_clear_fx",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "event",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_ui_mode",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_screen_toggle",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "kv_intersects",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_screen_duty",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_scanner_layer",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "keyview.c": [
+        {
+          "function": "load_view",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_command",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_vivid",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_flags",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ]
+    },
+    "work": {
+      "output.c": [
+        {
+          "function": "update_output_widget",
+          "bytes": 56,
+          "kind": "static"
+        },
+        {
+          "function": "set_usb_btn_state",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "set_ble_btn_state",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_widget_output_init",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "set_slot_active",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_output_refresh",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "endpoint_changed_listener",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "create_toggle_btn",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "ble_active_profile_changed_listener",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lv_obj_set_style_pad_all.constprop",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "output_refresh_work",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_widget_output_obj",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_output_recolor",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "game_hold.c": [
+        {
+          "function": "lism_game_binding",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "load_game",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_overlay",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_control",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "schedule",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "timeout",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "clear",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "valid_pair",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "layer_changed",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_forget_taps",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_idle",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_reset",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_game_source_gone",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "plus.c": [
+        {
+          "function": "sync_worker",
+          "bytes": 80,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_control",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "send_layer",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_changed",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "profile_work",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "automatic",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_done",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "peer_down",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "layer_worker",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "lism_peer_changed.part.0",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "policy_event",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "layer_indicator",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_plus_activity",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_backlight",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_apply_route",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_profile_manual",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_peer_changed",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "event_manager.c": [
+        {
+          "function": "zmk_event_manager_handle_from",
+          "bytes": 128,
+          "kind": "dynamic,bounded"
+        },
+        {
+          "function": "zmk_event_manager_raise_after",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_raise_at",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_raise",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_event_manager_release",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "input_listener.c": [
+        {
+          "function": "apply_config.constprop",
+          "bytes": 104,
+          "kind": "dynamic,bounded"
+        },
+        {
+          "function": "input_handler.part.0",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_0",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_1",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_2",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_3",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "input_handler_4",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "hog.c": [
+        {
+          "function": "host_send",
+          "bytes": 160,
+          "kind": "static"
+        },
+        {
+          "function": "host_enqueue",
+          "bytes": 64,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_purge",
+          "bytes": 48,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_mouse_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_consumer_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_input_report",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "host_disconnected",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "write_hids_leds_report",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_report_ref",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_report_map",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "read_hids_info",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_connection_idle",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "write_ctrl_point",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "host_complete",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "host_pop",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_keyboard_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_consumer_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_mouse_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_hog_idle",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "input_ccc_changed",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_init",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "host_kick",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "host_cancel_inflight",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "k_mutex_lock.constprop.isra",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "k_mutex_unlock.constprop.isra",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_keyboard_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_consumer_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_hog_send_mouse_report_to_profile",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "usb_hid.c": [
+        {
+          "function": "zmk_usb_hid_send_report",
+          "bytes": 88,
+          "kind": "static"
+        },
+        {
+          "function": "usb_snapshot_send",
+          "bytes": 64,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_transport_status",
+          "bytes": 24,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_init",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "set_report_cb",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "get_report_cb",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_prepare_dma",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "usb_append",
+          "bytes": 12,
+          "kind": "static"
+        },
+        {
+          "function": "usb_invalidate_locked",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_protocol_changed",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_keyboard_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_consumer_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "zmk_usb_hid_send_mouse_report",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "usb_new_generation",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "usb_snapshot_kick",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "in_ready_cb",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_usb_dma_current",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "display.c": [
+        {
+          "function": "refresh",
+          "bytes": 448,
+          "kind": "static"
+        },
+        {
+          "function": "kv_draw",
+          "bytes": 360,
+          "kind": "static"
+        },
+        {
+          "function": "kv_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "kv_text",
+          "bytes": 128,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_display_create",
+          "bytes": 80,
+          "kind": "static"
+        },
+        {
+          "function": "kv_legend",
+          "bytes": 56,
+          "kind": "static"
+        },
+        {
+          "function": "icon_tint",
+          "bytes": 40,
+          "kind": "static"
+        },
+        {
+          "function": "kv_panel",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "box",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "label",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "kv_tile",
+          "bytes": 16,
+          "kind": "static"
+        },
+        {
+          "function": "kv_via",
+          "bytes": 12,
+          "kind": "static"
+        },
+        {
+          "function": "k_uptime_get_32",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "kv_clear_fx",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "event",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_ui_mode",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "lism_ble_screen_toggle",
+          "bytes": 8,
+          "kind": "static"
+        },
+        {
+          "function": "kv_intersects",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_screen_duty",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_scanner_layer",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ],
+      "keyview.c": [
+        {
+          "function": "load_view",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_command",
+          "bytes": 32,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_vivid",
+          "bytes": 0,
+          "kind": "static"
+        },
+        {
+          "function": "lism_view_flags",
+          "bytes": 0,
+          "kind": "static"
+        }
+      ]
+    }
+  }
+}

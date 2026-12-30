@@ -84,9 +84,15 @@ static void kv_describe(struct kv_layout *out,const struct lism_model *m,
     }
     out->title[j]=0;
     if(!j)snprintf(out->title,sizeof(out->title),"L%u",(unsigned)top);
+    out->via=0;
     memset(out->hold,0,sizeof(out->hold));
     for(unsigned p=0;p<KV_BODY;p++){
         out->names[p][0]=0;
+        if(top>=2 && top<=4 && top!=base){
+            const struct lism_model_binding *b=&m->bindings[base][p];
+            if(b->name<m->names_count && b->name<LISM_MODEL_NAMES && b->param1==(uint32_t)top &&
+               !strcmp(m->names[b->name],"layer_tap"))out->via|=UINT64_C(1)<<p;
+        }
         for(int layer=top;layer>=base;layer--){
             if(!(bits&(1u<<layer)))continue;
             const struct lism_model_binding *b=&m->bindings[layer][p];

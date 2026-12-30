@@ -1,0 +1,118 @@
+{
+  "method": "Replay native LVGL peak requests using the linked Zephyr display pool.\n\nCapture from the 64-bit Linux harness. Recreate the largest live set, in\nallocation order, in a fresh ARM pool, then free it in reverse. This is not a\ntime-ordered heap history or an estimate of physical peak memory usage.\n",
+  "hardware_tested": false,
+  "cases": {
+    "home-36-0-0": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25138,
+      "largest_additional_aligned_block": 11296,
+      "fully_recovered": true
+    },
+    "home-36-0-1": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25138,
+      "largest_additional_aligned_block": 11296,
+      "fully_recovered": true
+    },
+    "home-36-1-0": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25138,
+      "largest_additional_aligned_block": 11296,
+      "fully_recovered": true
+    },
+    "home-36-1-1": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25138,
+      "largest_additional_aligned_block": 11296,
+      "fully_recovered": true
+    },
+    "home-48-0-0": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25131,
+      "largest_additional_aligned_block": 11304,
+      "fully_recovered": true
+    },
+    "home-48-0-1": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25131,
+      "largest_additional_aligned_block": 11304,
+      "fully_recovered": true
+    },
+    "home-48-1-0": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25131,
+      "largest_additional_aligned_block": 11304,
+      "fully_recovered": true
+    },
+    "home-48-1-1": {
+      "pool_size": 40000,
+      "live_requests": 452,
+      "payload": 25131,
+      "largest_additional_aligned_block": 11304,
+      "fully_recovered": true
+    },
+    "work-36-0-0": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-36-0-1": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-36-1-0": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-36-1-1": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-48-0-0": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-48-0-1": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-48-1-0": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    },
+    "work-48-1-1": {
+      "pool_size": 40000,
+      "live_requests": 414,
+      "payload": 23684,
+      "largest_additional_aligned_block": 13064,
+      "fully_recovered": true
+    }
+  }
+}
