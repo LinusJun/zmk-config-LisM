@@ -1,48 +1,66 @@
 {
   "method": "Linked Cortex-M4 sys_heap functions, fresh aligned arena, synthetic allocation schedules only",
   "hardware_tested": false,
-  "r26": {
+  "r27": {
     "home": {
-      "static_free": 15624,
-      "aligned_arena": 15624,
-      "idle_max": 15544,
-      "draft_max_remaining": 4112,
-      "recovered_max": 15544
+      "static_free": 36488,
+      "aligned_arena": 36488,
+      "idle_max": 36400,
+      "draft_max_remaining": 24968,
+      "ota_page_max_remaining": 32296,
+      "one_full_batch_with_draft": 13408,
+      "119_batches_with_draft": 10584,
+      "119_batches_with_draft_and_8192_reserved": 2424,
+      "repeated_cycles": 512,
+      "recovered_max": 36400
     },
     "work": {
-      "static_free": 20836,
-      "aligned_arena": 20832,
-      "idle_max": 20752,
-      "draft_max_remaining": 9320,
-      "recovered_max": 20752
+      "static_free": 41700,
+      "aligned_arena": 41696,
+      "idle_max": 41608,
+      "draft_max_remaining": 30176,
+      "ota_page_max_remaining": 37504,
+      "one_full_batch_with_draft": 18616,
+      "119_batches_with_draft": 11424,
+      "119_batches_with_draft_and_8192_reserved": 7584,
+      "repeated_cycles": 512,
+      "recovered_max": 41608
     },
     "right": {
-      "static_free": 112700,
-      "aligned_arena": 112696,
-      "idle_max": 112608,
-      "draft_max_remaining": 101176,
-      "recovered_max": 112608
+      "static_free": 127932,
+      "aligned_arena": 127928,
+      "idle_max": 127840,
+      "draft_max_remaining": 116408,
+      "ota_page_max_remaining": 123736,
+      "one_full_batch_with_draft": 104848,
+      "119_batches_with_draft": 102128,
+      "119_batches_with_draft_and_8192_reserved": 93928,
+      "repeated_cycles": 512,
+      "recovered_max": 127840
     },
     "left": {
-      "static_free": 193444,
-      "aligned_arena": 193440,
-      "idle_max": 193344,
-      "recovered_max": 193344
+      "static_free": 197284,
+      "aligned_arena": 197280,
+      "idle_max": 197184,
+      "ota_page_max_remaining": 193080,
+      "recovered_max": 197184
     },
     "joystick": {
-      "static_free": 203268,
-      "aligned_arena": 203264,
-      "idle_max": 203168,
-      "recovered_max": 203168
+      "static_free": 207108,
+      "aligned_arena": 207104,
+      "idle_max": 207008,
+      "ota_page_max_remaining": 202904,
+      "recovered_max": 207008
     },
     "circlepad": {
-      "static_free": 203268,
-      "aligned_arena": 203264,
-      "idle_max": 203168,
-      "recovered_max": 203168
+      "static_free": 207108,
+      "aligned_arena": 207104,
+      "idle_max": 207008,
+      "ota_page_max_remaining": 202904,
+      "recovered_max": 207008
     }
   },
-  "r27": {
+  "r28": {
     "home": {
       "static_free": 36488,
       "aligned_arena": 36488,

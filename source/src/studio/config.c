@@ -71,6 +71,9 @@ static bool relock_pending;
 #if defined(CONFIG_SHIELD_LISM_DONGLE)
 #define USB_CONFIG_V1 0x31425355u /* "USB1", little endian */
 static uint32_t usb_epoch;
+/* Only the serialized Studio command handler touches this field. A fresh
+ * USB1 grant must start its own PROBE, even on the same CDC connection. */
+static uint32_t usb_ota_nonce;
 static int64_t usb_until;
 bool lism_studio_usb_granted(void) {
     unsigned key=irq_lock();
@@ -83,6 +86,7 @@ static void usb_begin(uint32_t offset,uint32_t boot,uint32_t revision,
                       size_t length,void *reply,size_t *reply_length) {
     unsigned key=irq_lock();
     usb_epoch=0;
+    usb_ota_nonce=0;
     if(offset==USB_CONFIG_V1 && !length && boot==status.boot_id &&
        revision==status.active_revision && lism_studio_request_current() && lism_usb_live()) {
         usb_epoch=epoch;
@@ -91,6 +95,18 @@ static void usb_begin(uint32_t offset,uint32_t boot,uint32_t revision,
         *reply_length=4;
     }
     irq_unlock(key);
+}
+#endif
+#if defined(CONFIG_SHIELD_LISM_DONGLE)
+/* USB1 in the Studio offset opts into a local-only receiver update. It is
+ * a routing tag, never proof of access. The live CDC grant, request epoch
+ * and the image signature are checked independently. Never unlock Studio. */
+static int usb_ota_access(const uint8_t *req,size_t length) {
+    if(!req || length<OTA_PREFIX || length>OTA_MAX)return -EINVAL;
+    if(req[0]!=OTA_ROLE || !lism_studio_usb_granted())return -EACCES;
+    if(req[1]==OTA_ID || req[1]==OTA_PROBE)return 0;
+    if(!usb_ota_nonce || sys_get_le32(req+2)!=usb_ota_nonce)return -ESTALE;
+    return 0;
 }
 #endif
 static void relock_worker(struct k_work *work);
@@ -522,15 +538,17 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
     if(!authorized()){rc=-EACCES;goto done;}
     if(boot!=status.boot_id || revision!=status.active_revision){rc=-ESTALE;goto done;}
 #if defined(CONFIG_SHIELD_LISM_DONGLE)
-    /* A wired configuration grant is never a physical unlock. Retain the
-     * original checks for OTA, changing peers and the separate DFU port. */
-    if(lism_studio_usb_granted()) {
-        if((op==14 || op==16) && (relock_pending ||
-           zmk_studio_core_get_lock_state()!=ZMK_STUDIO_CORE_LOCK_STATE_UNLOCKED)) {
-            rc=-EACCES;goto done;
-        }
-        usb_until=k_uptime_get()+CONFIG_ZMK_STUDIO_LOCK_IDLE_TIMEOUT_SEC*1000;
+    const bool local_usb_update=op==16 && offset==USB_CONFIG_V1;
+    if(local_usb_update) {
+        rc=usb_ota_access(data,length);
+        if(rc)goto done;
+    } else if((op==14 || op==16) && (relock_pending ||
+              zmk_studio_core_get_lock_state()!=ZMK_STUDIO_CORE_LOCK_STATE_UNLOCKED)) {
+        /* Changing peers, BLE and untagged OTA still need physical unlock. */
+        rc=-EACCES;goto done;
     }
+    if(lism_studio_usb_granted())
+        usb_until=k_uptime_get()+CONFIG_ZMK_STUDIO_LOCK_IDLE_TIMEOUT_SEC*1000;
 #endif
     edit_reap();
     /* Home's arena must not serve both a secure visualizer and an
@@ -546,7 +564,19 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
 #if defined(CONFIG_SHIELD_LISM_R)
             if(req[1]==OTA_APPLY && !lism_ota_route_guard()){rc=-EBUSY;goto done;}
 #endif
-            rc=authorized()?lism_ota_local(req,length,reply):-EACCES;
+#if defined(CONFIG_SHIELD_LISM_DONGLE)
+            if(local_usb_update) {
+                /* Recheck the current USB session at dispatch. Never fall
+                 * back to a physical unlock if the cable has gone away. */
+                rc=usb_ota_access(req,length);
+                if(!rc)rc=lism_ota_local(req,length,reply);
+                if(!rc && req[1]==OTA_PROBE)usb_ota_nonce=sys_get_le32((uint8_t *)reply+4);
+                if(!rc && (req[1]==OTA_ABORT || req[1]==OTA_APPLY))usb_ota_nonce=0;
+            } else
+#endif
+            {
+                rc=authorized()?lism_ota_local(req,length,reply):-EACCES;
+            }
 #if defined(CONFIG_SHIELD_LISM_R)
             if(req[1]==OTA_APPLY)lism_ota_route_release();
 #endif

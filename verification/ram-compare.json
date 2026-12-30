@@ -1,38 +1,28 @@
 {
-  "prior": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
-  "current": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
+  "prior": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
+  "current": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
   "changed_source": [
-    "source/src/ble_route/usb_queue.inc",
-    "source/src/ota/self_update.c",
     "source/src/studio/config.c",
-    "source/src/studio/model.c",
-    "source/src/studio/model.h",
-    "source/src/studio/undo.h",
     "source/studio_release.txt"
   ],
   "hardware_tested": false,
   "roles": {
     "home": {
       "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
-      "kconfig_diff": {
-        "CONFIG_LOG_BUFFER_SIZE": [
-          "4096",
-          "2048"
-        ]
-      },
+      "kconfig_diff": {},
       "model_init_identical_sha256": "aa3e5bc528003b6cab19ae49507a064fbd847a1e53a3f8b86480e8309c04f60a",
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ],
         "saved": [
-          11424,
+          0,
           0
         ],
         "active": [
@@ -40,7 +30,7 @@
           11424
         ],
         "undo": [
-          0,
+          4,
           4
         ],
         "zmk_keymap": [
@@ -52,11 +42,11 @@
           3072
         ],
         "usb_packets": [
-          4864,
+          1536,
           1536
         ],
         "usb_latest": [
-          228,
+          72,
           72
         ],
         "usb_submit": [
@@ -72,35 +62,30 @@
           26880
         ],
         "buf32": [
-          4096,
+          2048,
           2048
         ]
       },
-      "before_free": 15624,
+      "before_free": 36488,
       "after_free": 36488,
-      "gain": 20864
+      "gain": 0
     },
     "work": {
       "dts_identical_sha256": "00be2fb1358d1c10ea117be217fc38d49df8b1ca99727c94e40b5753efa60d57",
-      "kconfig_diff": {
-        "CONFIG_LOG_BUFFER_SIZE": [
-          "4096",
-          "2048"
-        ]
-      },
+      "kconfig_diff": {},
       "model_init_identical_sha256": "e04b473b1e62942f8c4f1b56445a1814bfe3aeb725e02a52e0ca7ad3b2936d38",
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ],
         "saved": [
-          11424,
+          0,
           0
         ],
         "active": [
@@ -108,7 +93,7 @@
           11424
         ],
         "undo": [
-          0,
+          4,
           4
         ],
         "zmk_keymap": [
@@ -120,11 +105,11 @@
           3072
         ],
         "usb_packets": [
-          4864,
+          1536,
           1536
         ],
         "usb_latest": [
-          228,
+          72,
           72
         ],
         "usb_submit": [
@@ -140,13 +125,13 @@
           26880
         ],
         "buf32": [
-          4096,
+          2048,
           2048
         ]
       },
-      "before_free": 20836,
+      "before_free": 41700,
       "after_free": 41700,
-      "gain": 20864
+      "gain": 0
     },
     "right": {
       "dts_identical_sha256": "6323f3b42c6dc925df5a2b0401af540158b8e2ba8dbdbdd2ede48cd09355d5aa",
@@ -155,15 +140,15 @@
       "stack_symbols_unchanged": 23,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ],
         "saved": [
-          11424,
+          0,
           0
         ],
         "active": [
@@ -171,7 +156,7 @@
           11424
         ],
         "undo": [
-          0,
+          4,
           4
         ],
         "zmk_keymap": [
@@ -183,9 +168,9 @@
           3072
         ]
       },
-      "before_free": 112700,
+      "before_free": 127932,
       "after_free": 127932,
-      "gain": 15232
+      "gain": 0
     },
     "left": {
       "dts_identical_sha256": "d9e08d5fb73bae771b8c8808b1f7ffb97bc28874666b25d7def680d53ad9ae86",
@@ -193,17 +178,17 @@
       "stack_symbols_unchanged": 16,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ]
       },
-      "before_free": 193444,
+      "before_free": 197284,
       "after_free": 197284,
-      "gain": 3840
+      "gain": 0
     },
     "joystick": {
       "dts_identical_sha256": "e3e7076f4187fd2114a5ba2609c44b14ab0ddea77facb4c104ea3ea689d8853c",
@@ -211,17 +196,17 @@
       "stack_symbols_unchanged": 12,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ]
       },
-      "before_free": 203268,
+      "before_free": 207108,
       "after_free": 207108,
-      "gain": 3840
+      "gain": 0
     },
     "circlepad": {
       "dts_identical_sha256": "112aeaae96da2bed80e1593152a73e962f6d0552ab8a5f7cb44f633f63e04f15",
@@ -229,17 +214,17 @@
       "stack_symbols_unchanged": 12,
       "size_pairs": {
         "page_buf": [
-          4096,
+          4,
           4
         ],
         "packet_buf": [
-          0,
+          256,
           256
         ]
       },
-      "before_free": 203268,
+      "before_free": 207108,
       "after_free": 207108,
-      "gain": 3840
+      "gain": 0
     }
   }
 }

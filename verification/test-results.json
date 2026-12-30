@@ -1,50 +1,14 @@
 {
-  "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
+  "source_sha256": "42707b29a49e078b2c9f2ec62be4f538b89893ff2411615c6881271dcfaae8a3",
   "hardware_tested": false,
   "tests": {
-    "model-snapshot": [
-      "PASS R25 migration and 64-step press / release macro validation",
-      "PASS R7 migration, R8 ABI, macros, tap dance, CPI, power, LED, display",
-      "PASS model ABI, signed sentinels, 8x58 bounds, duplicate/layer/disabled combo, role, strings, future schema",
-      "PASS: 4101 power-cut boundaries, full-capacity roundtrip, role guard, CRC recovery, unknown version, bounds",
-      "PASS X/Y: 65536 signed neutral frames, +100/+183 and -100/-183, fraction, sign, ratio reset, saturation"
-    ],
-    "runtime-r25": [
-      "PASS motion boot, unsigned corruption, torn reads, failed save keeps active value, wear guard, capture dispatch, layer and route guards",
-      "PASS production pointer dispatch, signed packed axes, wheel overrides, peripheral bypass, sensor filter",
-      "PASS production macro + wait + cancel, one/two taps, timeout, slot bound, paired releases",
-      "PASS production single-host fallback, held Game input, return, USB exclusion, cancellation",
-      "PASS simulated sensor I/O, actual PAW code, readback, rollback and write protection"
-    ],
-    "transport": [
-      "PASS generated transport: reset at RX lock, stale producer/reset, intact new session, full-ring refusal"
-    ],
-    "relock": [
-      "PASS production authorization: DTR close/open, new request before relock, repeated boundary, unlock race, stale request"
-    ],
-    "ota-relay": [
-      "PASS production relay: MTU 23/65/247, dropped fragment, retry, security and route, failed reservation rollback and right-hand commit vs mode change"
-    ],
-    "undo": [
-      "PASS undo: 119 single-block transactions, every 256-byte offset, full model, 4096 mutations, bounds and exact rollback"
-    ],
-    "transactions": [
-      "PASS role 1, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS home 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
-      "PASS role 2, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS work 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
-      "PASS role 3, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
-      "PASS right 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse"
-    ],
-    "usb": [
-      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
-      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
-      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
-    ],
-    "hid-snapshots": [
-      "PASS identical R26/R27 HID traces, NKRO=0 boot=0, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 6faa8a27908c86bd",
-      "PASS identical R26/R27 HID traces, NKRO=0 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 00cb8b6e5664c8ba",
-      "PASS identical R26/R27 HID traces, NKRO=1 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 385bf97af9b63977"
+    "from-r26": [
+      "PASS signed R26 -> R28 role 1 654080 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R28 role 2 673792 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R28 role 3 367872 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R28 role 4 228096 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R28 role 5 216576 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R28 role 6 216576 bytes, full transfer + refusal cases"
     ],
     "game": [
       "PASS plain F/Z by value over all 58 Game inputs, both Z keys, mixed pair, overlapping aliases",
@@ -53,6 +17,41 @@
       "PASS layer change / reconnect / output fence / remap / missing endpoint / overlapping HID owner / 6KRO capacity",
       "PASS independent settings / all 65536 field values / conflict / persistence / wear guard / error / corrupt record",
       "PASS 10000 virtual input sequences including 32-bit clock wrap"
+    ],
+    "hid-snapshots": [
+      "PASS identical R26/R27 HID traces, NKRO=0 boot=0, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 6faa8a27908c86bd",
+      "PASS identical R26/R27 HID traces, NKRO=0 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 00cb8b6e5664c8ba",
+      "PASS identical R26/R27 HID traces, NKRO=1 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 385bf97af9b63977"
+    ],
+    "left-held-mode-switch": [
+      "PASS actual left mode worker: 120-second hold preserves accepted target; release completes transition"
+    ],
+    "model-snapshot": [
+      "PASS R25 migration and 64-step press / release macro validation",
+      "PASS R7 migration, R8 ABI, macros, tap dance, CPI, power, LED, display",
+      "PASS model ABI, signed sentinels, 8x58 bounds, duplicate/layer/disabled combo, role, strings, future schema",
+      "PASS: 4101 power-cut boundaries, full-capacity roundtrip, role guard, CRC recovery, unknown version, bounds",
+      "PASS X/Y: 65536 signed neutral frames, +100/+183 and -100/-183, fraction, sign, ratio reset, saturation"
+    ],
+    "ota-copy": [
+      "PASS RAM copy: 8 completed erase/page boundaries, initial CRC, mid-read, body mismatch, vector mismatch, min/max bounds",
+      "PASS home {'ram_used': 225656, 'ram_free': 36488, 'ram_calls': 19}",
+      "PASS work {'ram_used': 220444, 'ram_free': 41700, 'ram_calls': 19}",
+      "PASS right {'ram_used': 134212, 'ram_free': 127932, 'ram_calls': 19}",
+      "PASS left {'ram_used': 64860, 'ram_free': 197284, 'ram_calls': 19}",
+      "PASS joystick {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}",
+      "PASS circlepad {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}"
+    ],
+    "ota-r25": [
+      "PASS signed R28 -> R28 role 1 654080 bytes, full transfer + refusal cases",
+      "PASS signed R28 -> R28 role 2 673792 bytes, full transfer + refusal cases",
+      "PASS signed R28 -> R28 role 3 367872 bytes, full transfer + refusal cases",
+      "PASS signed R28 -> R28 role 4 228096 bytes, full transfer + refusal cases",
+      "PASS signed R28 -> R28 role 5 216576 bytes, full transfer + refusal cases",
+      "PASS signed R28 -> R28 role 6 216576 bytes, full transfer + refusal cases"
+    ],
+    "ota-relay": [
+      "PASS production relay: MTU 23/65/247, dropped fragment, retry, security and route, failed reservation rollback and right-hand commit vs mode change"
     ],
     "power-r25": [
       "PASS right-radio-coordination",
@@ -65,30 +64,79 @@
       "PASS USB protocol, one-use and timeout, DTR, wrong SD, no wipe, dirty, unlock, idle and reservation",
       "PASS 6 embedded identities, all application bounds, BLE-only halves, reset excluded"
     ],
-    "ota-copy": [
-      "PASS RAM copy: 8 completed erase/page boundaries, initial CRC, mid-read, body mismatch, vector mismatch, min/max bounds",
-      "PASS home {'ram_used': 225656, 'ram_free': 36488, 'ram_calls': 19}",
-      "PASS work {'ram_used': 220444, 'ram_free': 41700, 'ram_calls': 19}",
-      "PASS right {'ram_used': 134212, 'ram_free': 127932, 'ram_calls': 19}",
-      "PASS left {'ram_used': 64860, 'ram_free': 197284, 'ram_calls': 19}",
-      "PASS joystick {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}",
-      "PASS circlepad {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}"
+    "relock": [
+      "PASS production authorization: DTR close/open, new request before relock, repeated boundary, unlock race, stale request"
     ],
-    "ota-r25": [
-      "PASS signed R27 -> R27 role 1 653824 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R27 role 2 673536 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R27 role 3 367872 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R27 role 4 228096 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R27 role 5 216576 bytes, full transfer + refusal cases",
-      "PASS signed R27 -> R27 role 6 216576 bytes, full transfer + refusal cases"
+    "right-peer-backoff": [
+      "PASS actual peer lookup backoff 300ms to 5s; completion cannot cause immediate re-query",
+      "PASS stable receiver has no maintenance timer; disconnected/transition and standalone schedules preserved",
+      "PASS new receiver retry reset, independent receiver addresses and connection references"
     ],
-    "from-r26": [
-      "PASS signed R26 -> R27 role 1 653824 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R27 role 2 673536 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R27 role 3 367872 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R27 role 4 228096 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R27 role 5 216576 bytes, full transfer + refusal cases",
-      "PASS signed R26 -> R27 role 6 216576 bytes, full transfer + refusal cases"
+    "right-radio-coordination": [
+      "PASS unknown-peer boot never scans; cleanup still stops an existing scan; late peer opens a fresh window",
+      "PASS five-second first window; bounded three-second retries continue for a late left half",
+      "PASS successful receiver ACK shuts down companion link and all idle coordination timers",
+      "PASS old-transaction ACK cannot confirm a new request; not-ready ACK reads are paced at 200ms",
+      "PASS HCI start/stop/create/cancel failures recover; no slot release before terminal connection callback",
+      "PASS closed window rejects delayed connection success and expiry during connection creation",
+      "PASS standalone keeps the left connection without idle polling, reconnects, and can return to receiver mode",
+      "PASS both disconnect observer orders recover without closing the peripheral-role receiver/host connection"
+    ],
+    "runtime-r25": [
+      "PASS motion boot, unsigned corruption, torn reads, failed save keeps active value, wear guard, capture dispatch, layer and route guards",
+      "PASS production pointer dispatch, signed packed axes, wheel overrides, peripheral bypass, sensor filter",
+      "PASS production macro + wait + cancel, one/two taps, timeout, slot bound, paired releases",
+      "PASS production single-host fallback, held Game input, return, USB exclusion, cancellation",
+      "PASS simulated sensor I/O, actual PAW code, readback, rollback and write protection"
+    ],
+    "standalone-status": [
+      "PASS actual packet: advertisement-reserved CONNECTING is not a host; primary30B, HID+BAS retained, identity only; all5 slots, invalid packets/stranger rejected, TTL gray",
+      "PASS one legacy advertiser: receiver/host/status/off transitions, closing stop failure, recovery, long name scan response budget",
+      "PASS generated native callbacks only request the system-queue owner; mode fence waits for advertiser stop. RF delivery is unverified."
+    ],
+    "transactions": [
+      "PASS role 1, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS home 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
+      "PASS role 2, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS work 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
+      "PASS role 3, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS right 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse"
+    ],
+    "transport": [
+      "PASS generated transport: reset at RX lock, stale producer/reset, intact new session, full-ring refusal"
+    ],
+    "two-receiver-bank-and-mode-chord": [
+      "PASS two-receiver bank retention; explicit recovery chord; connected/Game immediate input; ownership across layer/connection changes; no-selector timeout"
+    ],
+    "undo": [
+      "PASS undo: 119 single-block transactions, every 256-byte offset, full model, 4096 mutations, bounds and exact rollback"
+    ],
+    "usb": [
+      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
+      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
+      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
+    ],
+    "from-r27": [
+      "PASS signed R27 -> R28 role 1 654080 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R28 role 2 673792 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R28 role 3 367872 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R28 role 4 228096 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R28 role 5 216576 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R28 role 6 216576 bytes, full transfer + refusal cases"
+    ],
+    "usb-authorization": [
+      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
+      "PASS R28 role 1 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
+      "PASS R28 role 2 locked local USB, scoped grant, no relay, DTR, stale nonce, BLE lock, dirty, busy, one APPLY",
+      "PASS R27 role 1 still requires initial physical unlock and accepts tagged identity afterwards",
+      "PASS R27 role 2 still requires initial physical unlock and accepts tagged identity afterwards",
+      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
+      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
+    ],
+    "default-config": [
+      "PASS home R28 exported configuration matches R27 and R26",
+      "PASS work R28 exported configuration matches R27 and R26",
+      "PASS right R28 exported configuration matches R27 and R26"
     ]
   }
 }

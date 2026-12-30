@@ -2,17 +2,17 @@
   "method": "Unicorn Cortex-M4 executed instruction counts in selected linked functions. No wall-clock measurements. Stubbed activity, uptime, wheel-mode and standalone route query. USB submission worker not started.",
   "hardware_tested": false,
   "home": {
-    "r26": {
+    "r27": {
       "key_down": 68,
       "key_exit": 11,
       "key_up": 59,
       "pointer_first": 123,
       "pointer_steady": 121,
-      "usb_key": 800,
-      "usb_consumer": 768,
-      "usb_mouse": 769
+      "usb_key": 181,
+      "usb_consumer": 149,
+      "usb_mouse": 152
     },
-    "r27": {
+    "r28": {
       "key_down": 68,
       "key_exit": 11,
       "key_up": 59,
@@ -24,17 +24,17 @@
     }
   },
   "work": {
-    "r26": {
+    "r27": {
       "key_down": 68,
       "key_exit": 11,
       "key_up": 59,
       "pointer_first": 123,
       "pointer_steady": 121,
-      "usb_key": 800,
-      "usb_consumer": 768,
-      "usb_mouse": 769
+      "usb_key": 181,
+      "usb_consumer": 149,
+      "usb_mouse": 152
     },
-    "r27": {
+    "r28": {
       "key_down": 68,
       "key_exit": 11,
       "key_up": 59,
@@ -46,14 +46,14 @@
     }
   },
   "right": {
-    "r26": {
+    "r27": {
       "key_down": 46,
       "key_exit": 11,
       "key_up": 45,
       "pointer_first": 125,
       "pointer_steady": 123
     },
-    "r27": {
+    "r28": {
       "key_down": 46,
       "key_exit": 11,
       "key_up": 45,

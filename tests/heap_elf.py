@@ -3,7 +3,7 @@
 Run with unicorn==2.1.4 and pyelftools==0.32. Only allocator execution is
 emulated. The workload sequences below are synthetic; other tasks, radio and
 peripheral timing, and existing application heap users are not modelled.
-Pass the R26 firmware directory as argv[1] to compare the two builds.
+Pass the prior firmware directory as argv[1] to compare the two builds.
 """
 from pathlib import Path
 import sys, json, struct, hashlib
@@ -116,9 +116,11 @@ def run(base,role,r27):
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]
     result={'method':'Linked Cortex-M4 sys_heap functions, fresh aligned arena, synthetic allocation schedules only','hardware_tested':False}
-    for release,base in ([('r26',Path(sys.argv[1]))] if len(sys.argv)>1 else [])+[('r27',root)]:
+    for base in ([Path(sys.argv[1])] if len(sys.argv)>1 else [])+[root]:
+        release='r'+(base/'source/studio_release.txt').read_text().strip()
+        assert release not in result
         result[release]={}
         for role in ['home','work','right','left','joystick','circlepad']:
-            result[release][role]=run(base,role,release=='r27')
+            result[release][role]=run(base,role,int(release[1:])>=27)
             print(release,role,result[release][role],flush=True)
     (root/'verification/heap-elf.json').write_text(json.dumps(result,indent=2)+'\n')

@@ -79,7 +79,7 @@ data={'method':'Unicorn Cortex-M4 executed instruction counts in selected linked
 for role in ('home','work','right'):
     old=trace(prior,role);new=trace(root,role)
     print(role,old,new,flush=True)
-    data[role]={'r26':old,'r27':new}
+    data[role]={'r'+(folder/'source/studio_release.txt').read_text().strip():values for folder,values in ((prior,old),(root,new))}
     for k in old:
         assert new[k]<=old[k],(role,k,old[k],new[k])
 (root/'verification/input-elf.json').write_text(json.dumps(data,indent=2)+'\n')
