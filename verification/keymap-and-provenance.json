@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+  "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
   "home_work_right_equal_r25": {
     "home": true,
     "work": true,
@@ -15,9 +15,9 @@
     {
       "target": "home",
       "file": "LisM_BLE_Prospector169_HOME_Joysticks.uf2",
-      "sha256": "38b69e0006d77a392456935bb96f9220388606d64c7bd2afad7bd03650bee63d",
-      "size": 1304576,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "sha256": "c135156af24645d3eb2b4106f67ce51954a72b90219c492a95c88d241e7bc7c2",
+      "size": 1307648,
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -29,9 +29,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 2548,
+        "blocks": 2554,
         "min_address": "0x27000",
-        "exclusive_end": "0xc6400",
+        "exclusive_end": "0xc6a00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -40,9 +40,9 @@
     {
       "target": "work",
       "file": "LisM_BLE_Prospector169_WORK_KeyboardOnly.uf2",
-      "sha256": "b97dc18ba008faefe5b16b1edd81bd078535ab50c62a88ff67f4890a204dfcb1",
-      "size": 1344000,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "sha256": "c332dc1e3e777d17355932cf7c3cf22802bf6595add545a24629785c64938633",
+      "size": 1347072,
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -54,9 +54,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 2625,
+        "blocks": 2631,
         "min_address": "0x27000",
-        "exclusive_end": "0xcb100",
+        "exclusive_end": "0xcb700",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -65,9 +65,9 @@
     {
       "target": "right",
       "file": "LisM_BLE_Right_Trackball_Standalone.uf2",
-      "sha256": "0d2b79eaa84594e100c888a913c608fec2935a5a48cc3c7229e1a2d6ad6f544c",
-      "size": 733184,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "sha256": "4c1d6bbbaffd2229256e2ae36bab5ceb85e432e83e55d7d13af0b3e6f09d3bb1",
+      "size": 735744,
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -79,9 +79,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 1432,
+        "blocks": 1437,
         "min_address": "0x27000",
-        "exclusive_end": "0x80800",
+        "exclusive_end": "0x80d00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -90,9 +90,9 @@
     {
       "target": "left",
       "file": "LisM_BLE_Left_4waystick.uf2",
-      "sha256": "ff39bf1c37cb44d7e7102419478d57e8bbcb50201143b226807f7e9ac86e07ed",
+      "sha256": "700e99bfce647114f4888feb8d152133a55ffed287c215283a36b7a19da748cc",
       "size": 456192,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -117,7 +117,7 @@
       "file": "OPTIONAL_settings_reset_XIAO_nRF52840.uf2",
       "sha256": "a02567e9fec6104effdd27dd499377524f54ae035c318064902cbf35d1fb1af6",
       "size": 118784,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -140,9 +140,9 @@
     {
       "target": "joystick",
       "file": "LisM_BLE_JP19.uf2",
-      "sha256": "81e1d2f14d6fe7b6d3ac2fdd84c8781af41e12c769ffe2311b2489ea0ba96140",
-      "size": 432640,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "sha256": "97b9636465349a727d04c54dc786a8d743168e21d9f894753b2b54a95e082315",
+      "size": 433152,
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -154,9 +154,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 845,
+        "blocks": 846,
         "min_address": "0x27000",
-        "exclusive_end": "0x5bd00",
+        "exclusive_end": "0x5be00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false
@@ -165,9 +165,9 @@
     {
       "target": "circlepad",
       "file": "LisM_BLE_CirclePad.uf2",
-      "sha256": "b6f9887512b0ab2865a5cbc3bdf0a7717eeed02370ecdeb77582d641e61a7ab9",
-      "size": 432640,
-      "source_sha256": "feafcf8c6680abf362649ceca4dcf986470648137bcea5f161dd5368afe68b22",
+      "sha256": "97a5c44bb0ec19e9ffb21b23a86c8b57d9318b6a9dfd0b0295925b2e1d736855",
+      "size": 433152,
+      "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
       "pins": {
         "modules/msgs/zmk-studio-messages": "6cb4c283e76209d59c45fbcb218800cd19e9339d",
         "zmk": "9ebbeff0a8b69a42f14aec022cdf16c7a107b9e0",
@@ -179,9 +179,9 @@
       },
       "hardware_tested": false,
       "uf2_bounds": {
-        "blocks": 845,
+        "blocks": 846,
         "min_address": "0x27000",
-        "exclusive_end": "0x5bd00",
+        "exclusive_end": "0x5be00",
         "legacy_settings_written": false,
         "studio_storage_written": false,
         "bootloader_erase_verified": false

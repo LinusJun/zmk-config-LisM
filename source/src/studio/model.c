@@ -7,10 +7,54 @@ static bool terminated(const char *text, size_t cap) { return memchr(text,0,cap)
 static bool binding_valid(const struct lism_model *m,const struct lism_model_binding *b) {
     return b->name<m->names_count && b->reserved==0;
 }
-static void extras_init(struct lism_extra *x) {
-    *x=(struct lism_extra){.idle_seconds=300,.sleep_minutes=120,.led_percent=100,
-        .led_color=7,.brightness=90,.dim_percent=15};
-    for(unsigned i=0;i<8;i++)x->slots[i].interval=i<4?30:200;
+/* Shared immutable defaults for boot, migration and the timings RPC. The
+ * wire ABI is unchanged. All bytes after this prefix are zero by default. */
+static const struct stock_params {
+    uint8_t modules[4];
+    uint16_t pointer_numerator,pointer_denominator,scroll_divisor;
+    uint8_t snap_enabled,swap_xy;
+    uint32_t reserved3[4];
+    struct lism_extra extra;
+    uint16_t pointer_y_numerator,pointer_y_denominator;
+} stock_params = {
+    .modules={1,1,0,0}, .pointer_numerator=1,.pointer_denominator=1,
+    .scroll_divisor=16,.snap_enabled=1,.pointer_y_numerator=1,.pointer_y_denominator=1,
+    .extra={.idle_seconds=300,.sleep_minutes=120,.led_percent=100,
+            .led_color=7,.brightness=90,.dim_percent=15,
+            .slots={{.interval=30},{.interval=30},{.interval=30},{.interval=30},
+                    {.interval=200},{.interval=200},{.interval=200},{.interval=200}}}
+};
+#define PARAM_START offsetof(struct lism_model,modules)
+#define CHECK_FIELD(x) _Static_assert(offsetof(struct lism_model,x)==PARAM_START+offsetof(struct stock_params,x),#x)
+CHECK_FIELD(modules);CHECK_FIELD(pointer_numerator);CHECK_FIELD(pointer_denominator);
+CHECK_FIELD(scroll_divisor);CHECK_FIELD(snap_enabled);CHECK_FIELD(swap_xy);
+CHECK_FIELD(reserved3);CHECK_FIELD(extra);CHECK_FIELD(pointer_y_numerator);CHECK_FIELD(pointer_y_denominator);
+#undef CHECK_FIELD
+_Static_assert(PARAM_START+sizeof(stock_params)==LISM_R25_BYTES,"stock suffix ABI");
+_Static_assert(PARAM_START==offsetof(struct lism_model,holdtap)+2*sizeof(struct lism_model_holdtap),"holdtap ABI");
+
+int lism_model_stock_read(unsigned role,const struct lism_model_holdtap holdtap[2],
+                          size_t offset,void *out,size_t n) {
+    const size_t first=offsetof(struct lism_model,holdtap);
+    if(!out || !holdtap || offset<first || offset>sizeof(struct lism_model) ||
+       n>sizeof(struct lism_model)-offset)return -EINVAL;
+    uint8_t *dst=out;
+    if(offset<PARAM_START){
+        size_t take=PARAM_START-offset;
+        if(take>n)take=n;
+        memcpy(dst,(const uint8_t *)holdtap+(offset-first),take);
+        offset+=take;dst+=take;n-=take;
+    }
+    if(n && offset<LISM_R25_BYTES){
+        size_t take=LISM_R25_BYTES-offset;
+        if(take>n)take=n;
+        memcpy(dst,(const uint8_t *)&stock_params+(offset-PARAM_START),take);
+        if(role==1)for(size_t i=PARAM_START+2;i<PARAM_START+4;i++)
+            if(i>=offset && i-offset<take)dst[i-offset]=1;
+        dst+=take;n-=take;
+    }
+    if(n)memset(dst,0,n);
+    return 0;
 }
 int lism_model_upgrade(struct lism_model *m,size_t n) {
     if(n==sizeof(*m) && m->schema==LISM_MODEL_SCHEMA && m->bytes==n && m->magic==LISM_MODEL_MAGIC)return 0;
@@ -20,7 +64,7 @@ int lism_model_upgrade(struct lism_model *m,size_t n) {
     }
     if(n!=LISM_R7_BYTES || m->magic!=LISM_MODEL_MAGIC || m->bytes!=n || m->schema!=1)return -EPROTONOSUPPORT;
     m->pointer_y_numerator=m->pointer_numerator;m->pointer_y_denominator=m->pointer_denominator;
-    memset(m->macro_tail,0,sizeof(m->macro_tail));extras_init(&m->extra);m->schema=LISM_MODEL_SCHEMA;m->bytes=sizeof(*m);return 0;
+    memset(m->macro_tail,0,sizeof(m->macro_tail));m->extra=stock_params.extra;m->schema=LISM_MODEL_SCHEMA;m->bytes=sizeof(*m);return 0;
 }
 static bool valid_extra(const struct lism_model *m) {
     const struct lism_extra *x=&m->extra;
@@ -52,9 +96,8 @@ static bool valid_extra(const struct lism_model *m) {
 }
 void lism_model_init(struct lism_model *m,unsigned role) {
     memset(m,0,sizeof(*m));m->magic=LISM_MODEL_MAGIC;m->schema=LISM_MODEL_SCHEMA;m->bytes=sizeof(*m);
-    m->modules[0]=m->modules[1]=1;m->modules[2]=m->modules[3]=role==1;
-    m->pointer_y_numerator=m->pointer_y_denominator=1;
-    m->pointer_numerator=m->pointer_denominator=1;m->scroll_divisor=16;m->snap_enabled=1;extras_init(&m->extra);
+    memcpy((uint8_t *)m+PARAM_START,&stock_params,sizeof(stock_params));
+    m->modules[2]=m->modules[3]=role==1;
 }
 int lism_model_add_name(struct lism_model *m,const char *name) {
     if(!name || !*name || strlen(name)>=sizeof(m->names[0]))return -EINVAL;

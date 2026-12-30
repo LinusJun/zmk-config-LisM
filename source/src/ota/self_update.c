@@ -33,6 +33,7 @@
 #include <nrf.h>
 
 #include "ota.h"
+#include <stdlib.h>
 #include "issuer.h"
 #include <zephyr/random/random.h>
 #include <zephyr/sys/sys_io.h>
@@ -73,7 +74,29 @@ static uint32_t stage_crc;
 static uint32_t erased_upto;
 static uint32_t written;
 
-static uint32_t page_buf[PAGE / 4] __aligned(4);
+/* DATA needs one aligned packet, including duplicate comparison. The whole
+ * erase page exists only for CHECK and from accepted APPLY through reset.
+ * ota_lock serializes callers. The installer runs with committed pinned and
+ * never frees, waits for memory, or invokes flash-resident code during copy. */
+BUILD_ASSERT((OTA_MAX - OTA_PREFIX) % 4 == 0);
+BUILD_ASSERT(IS_ENABLED(CONFIG_COMMON_LIBC_MALLOC) && CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE < 0);
+static uint32_t packet_buf[(OTA_MAX - OTA_PREFIX) / 4];
+static uint32_t *page_buf;
+static int acquire_page(void) {
+    if (page_buf) return -EBUSY;
+    page_buf = malloc(PAGE);
+    if (!page_buf) return -ENOMEM;
+    if (((uintptr_t)page_buf & 3u) != 0) {
+        free(page_buf);
+        page_buf = NULL;
+        return -EFAULT;
+    }
+    return 0;
+}
+static void release_page(void) {
+    free(page_buf);
+    page_buf = NULL;
+}
 
 BUILD_ASSERT(APP_START == 0x27000 && APP_START + APP_MAX == 0xe4000);
 BUILD_ASSERT(LISM_WEB_RELEASE <= 255 && sizeof(LISM_WEB_BUILD)==17);
@@ -112,13 +135,13 @@ static int stage_begin(uint32_t size, uint32_t crc, const uint8_t *data, size_t 
 }
 
 static int stage_data(uint32_t off, const uint8_t *data, size_t len) {
-    if (stage_size == 0 || len == 0 || off > stage_size || len > stage_size - off || (off | len) % 4) {
+    if (stage_size == 0 || len == 0 || len > sizeof(packet_buf) || off > stage_size || len > stage_size - off || (off | len) % 4) {
         return -EINVAL;
     }
     if (off + len <= written) {
         /* Accept an exact retransmission only, without wearing the flash. */
-        int rc = flash_read(ext, STAGING_OFFSET + off, page_buf, len);
-        return rc ? rc : (memcmp(page_buf, data, len) ? -EBADMSG : 0);
+        int rc = flash_read(ext, STAGING_OFFSET + off, packet_buf, len);
+        return rc ? rc : (memcmp(packet_buf, data, len) ? -EBADMSG : 0);
     }
     if (off != written) {
         return -EINVAL;
@@ -130,8 +153,8 @@ static int stage_data(uint32_t off, const uint8_t *data, size_t len) {
         }
         erased_upto += EXT_SECTOR;
     }
-    memcpy(page_buf, data, len);
-    int err = flash_write(ext, STAGING_OFFSET + off, page_buf, len);
+    memcpy(packet_buf, data, len);
+    int err = flash_write(ext, STAGING_OFFSET + off, packet_buf, len);
     if (err) {
         return err;
     }
@@ -140,7 +163,7 @@ static int stage_data(uint32_t off, const uint8_t *data, size_t len) {
 }
 
 static int stage_check(void) {
-    if (stage_size == 0 || written != stage_size) {
+    if (!page_buf || stage_size == 0 || written != stage_size) {
         return -EINVAL;
     }
     uint8_t actual[32];
@@ -393,14 +416,23 @@ static int process(const uint8_t *in,size_t n,uint8_t *out) {
         rc=stage_data(off,in+OTA_PREFIX,len);
         break;
     case OTA_CHECK:
+        checked=false;
+        if (!stage_size || written != stage_size) return -EINVAL;
+        rc=acquire_page();
+        if (rc) return rc;
         rc=stage_check();
+        release_page();
         checked=!rc;
         break;
     case OTA_APPLY:
         if (!checked || !stage_size || written!=stage_size || zfu_self_supported()) return -EPERM;
+        /* No flash writes have been authorized yet. Fail before the
+         * reservation if there is no contiguous page to pin. */
+        rc=acquire_page();
+        if (rc) return rc;
         atomic_set(&committed,1);
         rc=k_work_reschedule(&apply_work,K_MSEC(APPLY_DELAY_MS));
-        if (rc<0) { atomic_clear(&committed); return rc; }
+        if (rc<0) { release_page(); atomic_clear(&committed); return rc; }
         rc=0;
         break;
     default: return -ENOTSUP;

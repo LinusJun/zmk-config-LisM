@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
+  "groups": [
+    {
+      "name": "right-radio-coordination",
+      "passed": true,
+      "log": "right-radio-coordination.log"
+    },
+    {
+      "name": "right-peer-backoff",
+      "passed": true,
+      "log": "right-peer-backoff.log"
+    },
+    {
+      "name": "standalone-status",
+      "passed": true,
+      "log": "standalone-status.log"
+    },
+    {
+      "name": "left-held-mode-switch",
+      "passed": true,
+      "log": "left-held-mode-switch.log"
+    },
+    {
+      "name": "two-receiver-bank-and-mode-chord",
+      "passed": true,
+      "log": "two-receiver-bank-and-mode-chord.log"
+    }
+  ],
+  "test_file_sha256": {
+    "core.c": "668b4580d4e10d7f52fb48783f807505397d89d929c44224066dcb05114c68cd",
+    "mode_wait.py": "7d7b622f68d78fd1c3ee1c6094ed246af53b96716d441f284e5ecd494fdc32bb",
+    "right_peer_backoff.py": "302f2e73d92dccbf8b04b4d3ad1a1eac989d03b9edec7dee88d41cdfecba7ad8",
+    "right_power_state.py": "c33dfd5614bf217acc0dc0009f464e3e9d19a3bf1286a449f0aeaa9c94e088a5",
+    "run_power_suite.py": "406d806d7199ae4239082b350b7c3c72f21c6a262e7bd84d567ca6d0630ea2a7",
+    "standalone_status.py": "bb01bdc20fd6fcd2691f84027937d3337be2e572bc6f54f7a83dc3d2d5dc60f7"
+  },
+  "hardware_tested": false,
+  "limitations": [
+    "Production policy functions are exercised with kernel, radio and GATT test doubles.",
+    "No physical current, RF endurance, input latency or pair migration measured.",
+    "Not the historical full 18-group/seven-target regression."
+  ]
+}

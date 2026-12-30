@@ -16,7 +16,7 @@ code=r'''
 static bool saving,editing,save_failed,ready=true,relock_pending,boot_reserved;
 static bool held,transition,unlocked,direct=true;
 static bool lism_ota_installing(void){return false;}
-static int config_lock,active,saved,edit_epoch,epoch;
+static int config_lock,undo,edit_epoch,epoch;
 static int64_t lease_deadline;
 static uint32_t now;
 static struct update_gate gate;
@@ -77,7 +77,7 @@ int main(void){
   unlocked=true;assert(!strcmp(lism_update_permit(false),"ready"));
   saving=true;assert(!strcmp(lism_update_permit(true),"busy"));saving=false;
   config_lock=1;assert(!strcmp(lism_update_permit(true),"busy"));config_lock=0;
-  active=1;assert(!strcmp(lism_update_permit(true),"dirty"));active=0;
+  undo=1;assert(!strcmp(lism_update_permit(true),"dirty"));undo=0;
   save_failed=true;assert(!strcmp(lism_update_permit(true),"dirty"));save_failed=false;
   editing=true;lease_deadline=100;assert(!strcmp(lism_update_permit(true),"busy"));now=101;
   transition=true;assert(!strcmp(lism_update_permit(true),"busy"));transition=false;

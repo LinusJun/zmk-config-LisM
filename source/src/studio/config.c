@@ -10,6 +10,7 @@
 #include <zmk/events/layer_state_changed.h>
 #include "engine.h"
 #include "storage.h"
+#include "undo.h"
 #include <ota/ota.h>
 #include <errno.h>
 #include <stdlib.h>
@@ -30,14 +31,14 @@
 #endif
 LOG_MODULE_DECLARE(zmk,CONFIG_ZMK_LOG_LEVEL);
 
-/* These two images never move. The input path and lism_settings only see
- * active. saved remains the last acknowledged snapshot even after failed IO.
- * Scratch space comes from libc's unused-SRAM arena, never the LVGL pool. */
+/* Only the live image persists in the steady state. Its address never changes.
+ * Draft and rollback allocations use libc, independent of the LVGL pool. */
 #if defined(CONFIG_SHIELD_LISM_DONGLE)
 #include "../ble_route/keyview_labels.h"
 static struct kv_input kv_input;
 #endif
-static struct lism_model active, saved;
+static struct lism_model active;
+static struct undo_batch *undo;
 static struct lism_model *editing;
 static struct lism_model_holdtap stock_holdtap[2];
 BUILD_ASSERT(IS_ENABLED(CONFIG_COMMON_LIBC_MALLOC) && CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE < 0,
@@ -283,7 +284,7 @@ const char *lism_update_permit(bool reserve) {
     const char *state = "ready";
     edit_reap();
     if (!ready || boot_reserved || lism_ota_installing() || saving || editing) state = "busy";
-    else if (save_failed || memcmp(&active,&saved,sizeof(active))) state = "dirty";
+    else if (save_failed || undo) state = "dirty";
     else {
         bool owner = true;
 #if defined(CONFIG_SHIELD_LISM_R)
@@ -328,8 +329,16 @@ static bool authorized(void) {
 }
 static int apply(struct lism_model *m,bool from_boot) {
     int rc=validate(m);if(rc)return rc;
+    /* Prepare all history while holding only config_lock. The right-hand
+     * input dispatcher also takes route_lock, so never allocate under it. */
+    struct undo_batch *pending=NULL;
+    bool clean=true;
+    if(!from_boot && m!=&active) {
+        rc=undo_prepare(undo,&active,m,&pending,&clean);
+        if(rc)return rc;
+    }
 #if defined(CONFIG_SHIELD_LISM_R)
-    if(!lism_ble_studio_guard())return -EBUSY;
+    if(!lism_ble_studio_guard()){undo_free(pending);return -EBUSY;}
 #endif
     /* Single-core nRF52840: no yielding/blocking calls inside this bounded
      * critical section. Timer callbacks, event replay and input cannot enter
@@ -344,13 +353,19 @@ static int apply(struct lism_model *m,bool from_boot) {
         if(active.swap_xy!=m->swap_xy || active.modules[1]!=m->modules[1] || active.extra.cpi!=m->extra.cpi ||
            active.pointer_numerator!=m->pointer_numerator || active.pointer_denominator!=m->pointer_denominator ||
            active.pointer_y_numerator!=m->pointer_y_numerator || active.pointer_y_denominator!=m->pointer_y_denominator)lism_pointer_reset();
-        memcpy(&active,m,sizeof(active));status.active_revision++;
+        if(m!=&active)memcpy(&active,m,sizeof(active));
+        status.active_revision++;
     }
     irq_unlock(key);
+    /* Keep route ownership through application of module preferences.
+     * Only Studio reads history, under config_lock. Retire it afterwards. */
     if(!rc)lism_plus_changed(&active.extra,from_boot);
 #if defined(CONFIG_SHIELD_LISM_R)
     lism_ble_studio_unguard();
 #endif
+    if(rc)undo_free(pending);
+    else if(clean){undo_free(undo);undo=NULL;}
+    else if(pending){pending->next=undo;undo=pending;}
     return rc;
 }
 static void store_worker(struct k_work *work) {
@@ -360,7 +375,8 @@ static void store_worker(struct k_work *work) {
     int rc=lism_studio_storage_save(&active,sizeof(active),&info);
     k_mutex_lock(&config_lock,K_FOREVER);
     if(!rc) {
-        memcpy(&saved,&active,sizeof(saved));status.persisted_revision=edit_revision;
+        undo_free(undo);undo=NULL;
+        status.persisted_revision=edit_revision;
         status.snapshot_generation=info.generation;
     }
     save_result=rc;save_failed=rc!=0;saving=false;
@@ -370,7 +386,7 @@ static K_WORK_DEFINE(store_work,store_worker);
 static uint32_t boot_generation;
 static void boot_apply(struct k_work *work) {
     ARG_UNUSED(work);k_mutex_lock(&config_lock,K_FOREVER);
-    int rc=apply(&saved,true);
+    int rc=apply(&active,true);
     if(!rc) {
         status.snapshot_generation=boot_generation;
         status.persisted_revision=status.active_revision;ready=true;init_error=0;
@@ -388,15 +404,18 @@ int lism_studio_model_start(void) {
     int rc=factory_image(&active);
     if(!rc)rc=validate(&active);
     if(rc){init_error=rc;LOG_ERR("Studio defaults invalid %d",rc);return rc;}
-    /* saved is private until ready. Keep it intact across a deferred boot
-     * apply. Neither loading a snapshot nor booting from stock needs malloc. */
+    /* While ready is false all live readers use stock behavior. Boot may be
+     * retried without allocating or exposing a partial image. */
     struct lism_snapshot_info info;
-    rc=lism_studio_storage_read(&saved,sizeof(saved),&info);
+    rc=lism_studio_storage_read(&active,sizeof(active),&info);
     if(!rc) {
-        rc=lism_model_upgrade(&saved,info.length);
-        if(!rc){boot_generation=info.generation;rc=apply(&saved,true);}
+        rc=lism_model_upgrade(&active,info.length);
+        if(!rc){boot_generation=info.generation;rc=apply(&active,true);}
         if(!rc)status.snapshot_generation=info.generation;
-    } else if(rc==-ENOENT) {memcpy(&saved,&active,sizeof(saved));rc=apply(&saved,true);}
+    } else if(rc==-ENOENT) {
+        rc=factory_image(&active);
+        if(!rc)rc=apply(&active,true);
+    }
     if(rc==-EBUSY) {
         init_error=-EAGAIN;k_work_reschedule_for_queue(&storage_queue,&boot_apply_work,K_MSEC(25));return 0;
     }
@@ -406,7 +425,7 @@ int lism_studio_model_start(void) {
 }
 void lism_studio_get_status(struct lism_studio_status *out) {
     k_mutex_lock(&config_lock,K_FOREVER);
-    *out=status;out->flags=(ready?1:0)|(ready && memcmp(&active,&saved,sizeof(active))?2:0)|(saving?4:0)|(save_failed?8:0);
+    *out=status;out->flags=(ready?1:0)|(ready && undo?2:0)|(saving?4:0)|(save_failed?8:0);
     k_mutex_unlock(&config_lock);
 }
 bool lism_studio_module_enabled(unsigned module) { return !ready || (module<4 && active.modules[module]); }
@@ -517,11 +536,11 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
     /* Home's arena must not serve both a secure visualizer and an
      * 11,424-byte temporary model. Disconnecting releases the session. */
     extern bool lism_stream_session_busy(void);
-    if((op==2 || op==7 || op==8 || op==16) && lism_stream_session_busy()){rc=-EALREADY;goto done;}
+    if((op==2 || (op==6 && undo) || op==7 || op==8 || op==16) && lism_stream_session_busy()){rc=-EALREADY;goto done;}
     if(op==16) {
         const uint8_t *req=data;
         if(length<OTA_PREFIX || length>OTA_MAX){rc=-EINVAL;goto done;}
-        if(editing || saving || save_failed || memcmp(&active,&saved,sizeof(active)) ||
+        if(editing || saving || save_failed || undo ||
             ((req[1]==OTA_BEGIN || req[1]==OTA_APPLY) && !quiescent())){rc=-EBUSY;goto done;}
         if(req[0]==OTA_ROLE) {
 #if defined(CONFIG_SHIELD_LISM_R)
@@ -610,13 +629,21 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
         struct lism_model *factory=NULL;
         if(op==8) {
             if(editing){rc=-EBUSY;goto done;} /* never allocate two scratch images */
+            /* The Web/Android timings query starts at holdtap. No keymap
+             * export or model allocation is needed for this or later slices. */
+            if(offset>=offsetof(struct lism_model,holdtap)){
+                *reply_length=MIN((size_t)256,sizeof(active)-offset);
+                rc=lism_model_stock_read(status.role,stock_holdtap,offset,reply,*reply_length);
+                goto done;
+            }
             factory=malloc(sizeof(*factory));
             if(!factory){rc=-ENOMEM;goto done;}
             rc=factory_image(factory);
             if(rc){free(factory);goto done;}
         }
         *reply_length=MIN((size_t)256,sizeof(active)-offset);
-        memcpy(reply,(const uint8_t *)(factory?factory:op==12?&saved:&active)+offset,*reply_length);
+        if(op==12)rc=undo_read(undo,&active,offset,reply,*reply_length);
+        else memcpy(reply,(const uint8_t *)(factory?factory:&active)+offset,*reply_length);
         if(factory)free(factory);
         goto done;
     }
@@ -649,7 +676,7 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
     if(editing){rc=-EBUSY;goto done;}
     if(op==5) {
         unsigned key=irq_lock();if(!authorized()){irq_unlock(key);rc=-EACCES;goto done;}
-        if(!memcmp(&active,&saved,sizeof(active)) && !save_failed){status.persisted_revision=status.active_revision;irq_unlock(key);goto done;}
+        if(!undo && !save_failed){status.persisted_revision=status.active_revision;irq_unlock(key);goto done;}
         edit_revision=revision;
         saving=true;save_failed=false;k_sem_reset(&save_done);
         irq_unlock(key);
@@ -659,7 +686,15 @@ int lism_studio_command(unsigned op,uint32_t boot,uint32_t revision,uint32_t off
         if(rc<0){saving=false;save_failed=true;goto done;}
         rc=0;wait_save=true;goto done;
     }
-    if(op==6){rc=apply(&saved,false);goto done;}
+    if(op==6) {
+        if(!undo){rc=apply(&active,false);goto done;}
+        struct lism_model *previous=malloc(sizeof(*previous));
+        if(!previous){rc=-ENOMEM;goto done;}
+        rc=undo_read(undo,&active,0,previous,sizeof(*previous));
+        if(!rc)rc=apply(previous,false);
+        free(previous);
+        goto done;
+    }
     if(op==7) {
         struct lism_model *factory=malloc(sizeof(*factory));
         if(!factory){rc=-ENOMEM;goto done;}

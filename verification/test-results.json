@@ -1,0 +1,94 @@
+{
+  "source_sha256": "17993a66bf95ef5bfdae4eebc6a67219deea44c08743a7391960f54412cd15b4",
+  "hardware_tested": false,
+  "tests": {
+    "model-snapshot": [
+      "PASS R25 migration and 64-step press / release macro validation",
+      "PASS R7 migration, R8 ABI, macros, tap dance, CPI, power, LED, display",
+      "PASS model ABI, signed sentinels, 8x58 bounds, duplicate/layer/disabled combo, role, strings, future schema",
+      "PASS: 4101 power-cut boundaries, full-capacity roundtrip, role guard, CRC recovery, unknown version, bounds",
+      "PASS X/Y: 65536 signed neutral frames, +100/+183 and -100/-183, fraction, sign, ratio reset, saturation"
+    ],
+    "runtime-r25": [
+      "PASS motion boot, unsigned corruption, torn reads, failed save keeps active value, wear guard, capture dispatch, layer and route guards",
+      "PASS production pointer dispatch, signed packed axes, wheel overrides, peripheral bypass, sensor filter",
+      "PASS production macro + wait + cancel, one/two taps, timeout, slot bound, paired releases",
+      "PASS production single-host fallback, held Game input, return, USB exclusion, cancellation",
+      "PASS simulated sensor I/O, actual PAW code, readback, rollback and write protection"
+    ],
+    "transport": [
+      "PASS generated transport: reset at RX lock, stale producer/reset, intact new session, full-ring refusal"
+    ],
+    "relock": [
+      "PASS production authorization: DTR close/open, new request before relock, repeated boundary, unlock race, stale request"
+    ],
+    "ota-relay": [
+      "PASS production relay: MTU 23/65/247, dropped fragment, retry, security and route, failed reservation rollback and right-hand commit vs mode change"
+    ],
+    "undo": [
+      "PASS undo: 119 single-block transactions, every 256-byte offset, full model, 4096 mutations, bounds and exact rollback"
+    ],
+    "transactions": [
+      "PASS role 1, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS home 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
+      "PASS role 2, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS work 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse",
+      "PASS role 3, 1368 scratch allocations, host payload peak 12232 bytes, live 0",
+      "PASS right 8 boot paths, R10 defaults, 464 bindings, 23 combos, stale token, timeout, relock, blocked save, OOM & reuse"
+    ],
+    "usb": [
+      "PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error",
+      "PASS linked descriptors home Studio CDC #2 pair 5/6, keyboard HID separate",
+      "PASS linked descriptors work Studio CDC #2 pair 5/6, keyboard HID separate"
+    ],
+    "hid-snapshots": [
+      "PASS identical R26/R27 HID traces, NKRO=0 boot=0, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 6faa8a27908c86bd",
+      "PASS identical R26/R27 HID traces, NKRO=0 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 00cb8b6e5664c8ba",
+      "PASS identical R26/R27 HID traces, NKRO=1 boot=1, 10000 mixed cycles, full FIFO, retry, recovery, stale DMA 385bf97af9b63977"
+    ],
+    "game": [
+      "PASS plain F/Z by value over all 58 Game inputs, both Z keys, mixed pair, overlapping aliases",
+      "PASS remapped F and Z on both sources, original disconnect, other disconnect, retrigger ownership and split taps",
+      "PASS ordinary taps / 250 and 251 ms / 1.5 seconds / single re-press preserves deadline / double re-trigger / long physical hold / independent keys / stale timer / rollover",
+      "PASS layer change / reconnect / output fence / remap / missing endpoint / overlapping HID owner / 6KRO capacity",
+      "PASS independent settings / all 65536 field values / conflict / persistence / wear guard / error / corrupt record",
+      "PASS 10000 virtual input sequences including 32-bit clock wrap"
+    ],
+    "power-r25": [
+      "PASS right-radio-coordination",
+      "PASS right-peer-backoff",
+      "PASS standalone-status",
+      "PASS left-held-mode-switch",
+      "PASS two-receiver-bank-and-mode-chord"
+    ],
+    "r25-window": [
+      "PASS USB protocol, one-use and timeout, DTR, wrong SD, no wipe, dirty, unlock, idle and reservation",
+      "PASS 6 embedded identities, all application bounds, BLE-only halves, reset excluded"
+    ],
+    "ota-copy": [
+      "PASS RAM copy: 8 completed erase/page boundaries, initial CRC, mid-read, body mismatch, vector mismatch, min/max bounds",
+      "PASS home {'ram_used': 225656, 'ram_free': 36488, 'ram_calls': 19}",
+      "PASS work {'ram_used': 220444, 'ram_free': 41700, 'ram_calls': 19}",
+      "PASS right {'ram_used': 134212, 'ram_free': 127932, 'ram_calls': 19}",
+      "PASS left {'ram_used': 64860, 'ram_free': 197284, 'ram_calls': 19}",
+      "PASS joystick {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}",
+      "PASS circlepad {'ram_used': 55036, 'ram_free': 207108, 'ram_calls': 19}"
+    ],
+    "ota-r25": [
+      "PASS signed R27 -> R27 role 1 653824 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R27 role 2 673536 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R27 role 3 367872 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R27 role 4 228096 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R27 role 5 216576 bytes, full transfer + refusal cases",
+      "PASS signed R27 -> R27 role 6 216576 bytes, full transfer + refusal cases"
+    ],
+    "from-r26": [
+      "PASS signed R26 -> R27 role 1 653824 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R27 role 2 673536 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R27 role 3 367872 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R27 role 4 228096 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R27 role 5 216576 bytes, full transfer + refusal cases",
+      "PASS signed R26 -> R27 role 6 216576 bytes, full transfer + refusal cases"
+    ]
+  }
+}

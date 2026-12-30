@@ -32,7 +32,7 @@ static struct {int ENABLE,EVENTS_READY,TASKS_ACTIVATE;} b;
 #define NRF_QSPI (&b)
 static uint8_t internal[MAX+2*PAGE] __attribute__((aligned(8)));
 static uint8_t staged[MAX];
-static uint32_t page_buf[PAGE/4];
+static uint32_t *page_buf;
 static jmp_buf env;
 static int fault,op,fail;
 static void feed_wdt(void){}
@@ -72,12 +72,13 @@ static void run(unsigned n,int scenario,int boundary) {
     else {assert(state!=3);assert(*(uint32_t*)APP_START==UINT32_MAX);}
 }
 int main(void) {
+    page_buf=malloc(PAGE);assert(page_buf&& !((uintptr_t)page_buf&3));
     for(unsigned i=0;i<MAX;i++)staged[i]=(uint8_t)(i*29+i/128);
     const unsigned n=PAGE*3+256;
     run(n,0,0);int steps=op;
     for(int i=1;i<=steps;i++)run(n,0,i);
     for(int i=1;i<=4;i++)run(n,i,0);
-    run(PAGE,0,0);run(MAX,0,0);
+    run(PAGE,0,0);run(MAX,0,0);free(page_buf);
     printf("PASS RAM copy: %d completed erase/page boundaries, initial CRC, mid-read, body mismatch, vector mismatch, min/max bounds\n",steps);
 }
 """

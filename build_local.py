@@ -50,7 +50,7 @@ for target in sys.argv[1:]:
   if target=='right':
    overlay=ws/'right.overlay';overlay.write_text('#include "'+str(ROOT/'boards/shields/lism/lism_dongle.overlay')+'"\n/ { chosen { zmk,kscan = &kscan0; }; };\n')
    opts+=['-DDTC_OVERLAY_FILE='+str(overlay)]
-  if dongle:opts+=['-DSNIPPET=zmk-usb-logging;studio-rpc-usb-uart','-DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=0','-DCONFIG_LOG_BUFFER_SIZE=4096']
+  if dongle:opts+=['-DSNIPPET=zmk-usb-logging;studio-rpc-usb-uart','-DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=0','-DCONFIG_LOG_BUFFER_SIZE=2048']
  if target in ['home','work','right','left','reset']:
   opts += ['-DEXTRA_DTC_OVERLAY_FILE='+str(ROOT/'boards/shields/lism/lism_studio_storage.overlay')+(';' + str(ROOT/'boards/shields/lism/lism_studio.overlay') if central else '')+(';' +str(ROOT/'boards/shields/lism/lism_led.overlay') if target in ['left','right'] else ''), '-DCONFIG_LISM_STUDIO_STORAGE=y', '-DCONFIG_SETTINGS_NVS_SECTOR_COUNT=8', '-DCONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y']
  if target in ['joystick','circlepad']:

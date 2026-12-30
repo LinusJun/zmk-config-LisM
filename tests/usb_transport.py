@@ -41,9 +41,12 @@ static int rate,refreshes,monitor,relock_work,core;
 static uint32_t epoch=1,request_epoch=1;
 static struct { uint32_t boot_id, active_revision; } status={33,17};
 static int64_t now;
-static unsigned nesting;
+static unsigned nesting,lost;
 static unsigned irq_lock(void){return nesting++;}
 static void irq_unlock(unsigned key){assert(nesting==key+1);nesting--;}
+/* The CDC monitor and RPC reset can already hold an outer interrupt lock.
+ * Model the short nested critical section, and check full unwind on exit. */
+void lism_stream_lost(void){unsigned key=irq_lock();lost++;irq_unlock(key);}
 static void sys_put_le32(uint32_t word,void *p){memcpy(p,&word,4);}
 static int64_t k_uptime_get(void){return now;}
 static int uart_dev;
@@ -90,7 +93,7 @@ int main(void){
     assert(begin(33,17)==4);selected=false;assert(!authorized());
     lism_rpc_session_reset();request_epoch=epoch;assert(!authorized());
     relock_worker(NULL);assert(!authorized());core=1;assert(authorized() && !lism_studio_usb_granted());
-    assert(!nesting);puts("PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error");
+    assert(!nesting && lost>0);puts("PASS physical CDC state simulation: DTR, rate, transport selection, stale frames, 600s expiry, BLE lock, unplug, reopen and I/O error");
 }
 '''
 out=root/'verification'

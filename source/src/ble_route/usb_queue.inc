@@ -2,7 +2,19 @@
  * completion callbacks are only wakeups, never transferable send permits. */
 #include <studio/game_hold.h>
 #define USB_QUEUE_DEPTH 64
-struct usb_snapshot {uint8_t data[64],len,kind,prefix;uint32_t id,generation;};
+/* This queue only carries the three typed HID IN reports below. The endpoint
+ * and DMA staging areas retain their full size. Keep all 64 slots, but copy
+ * only a report-sized record during the interrupt-protected handoff. */
+union usb_payload {
+    struct zmk_hid_keyboard_report keyboard;
+    struct zmk_hid_consumer_report consumer;
+    struct zmk_hid_mouse_report mouse;
+#if IS_ENABLED(CONFIG_ZMK_USB_BOOT)
+    zmk_hid_boot_report_t boot;
+#endif
+};
+_Static_assert(sizeof(union usb_payload) <= 64, "USB IN endpoint size");
+struct usb_snapshot {uint8_t data[sizeof(union usb_payload)],len,kind,prefix;uint32_t id,generation;};
 static struct usb_snapshot usb_packets[USB_QUEUE_DEPTH],usb_latest[3];
 static struct k_spinlock usb_queue_lock;
 static unsigned usb_head,usb_count;
@@ -61,7 +73,8 @@ static void usb_recover_locked(void){
     for(unsigned kind=0;kind<3;kind++)if(usb_latest[kind].len)usb_append(usb_latest[kind]);
 }
 static int zmk_usb_hid_send_report(const uint8_t *report,size_t len,unsigned kind){
-    if(!report || !len || len>64 || kind>=3)return -EINVAL;
+    if(!report || !len || len>sizeof(union usb_payload) || kind>=3 ||
+       (kind==2 && len!=sizeof(struct zmk_hid_mouse_report)))return -EINVAL;
     struct usb_snapshot item={.len=len,.kind=kind,.prefix=1};memcpy(item.data,report,len);
 #if IS_ENABLED(CONFIG_ZMK_USB_BOOT)
     if(kind==0 && hid_protocol==HID_PROTOCOL_BOOT)item.prefix=0;

@@ -13,20 +13,36 @@ static int validate(struct lism_model *m){
     }
     return 0;
 }
+static struct {void *p;size_t n;} tracked[UNDO_COUNT+2];
+static size_t heap_live,heap_peak;
+static unsigned histories;
 static void *test_alloc(size_t n){
-    assert(config_lock && !irq && n==sizeof(active));
+    assert(config_lock && !irq);
     if(deny_alloc)return NULL;
     if(disconnect_on_alloc)epoch++;
-    /* Home is the smallest arena. Allow simulated allocator overhead too. */
-    assert((live+1)*(n+32)<=15624 && live<1);
-    live++;allocs++;if(peak<live)peak=live;
-    void *p=host_alloc(n);assert(p);return p;
+    if(n==sizeof(active)){
+        assert(live==0);live++;allocs++;if(peak<live)peak=live;
+    }else{
+        assert(n>=sizeof(struct undo_batch)+sizeof(struct undo_piece));
+        assert(n<=sizeof(struct undo_batch)+UNDO_COUNT*sizeof(struct undo_piece));
+        ++histories;
+    }
+    unsigned i=0;while(i<ARRAY_SIZE(tracked) && tracked[i].p)++i;
+    assert(i<ARRAY_SIZE(tracked));
+    heap_live+=n;if(heap_peak<heap_live)heap_peak=heap_live;
+    assert(heap_live+32*(live+histories)<=32000);
+    tracked[i].n=n;tracked[i].p=host_alloc(n);assert(tracked[i].p);return tracked[i].p;
 }
 static void test_free(void *p){
-    assert(p && live && config_lock && !irq);live--;host_free(p);
+    assert(p && config_lock && !irq);
+    unsigned i=0;while(i<ARRAY_SIZE(tracked) && tracked[i].p!=p)++i;
+    assert(i<ARRAY_SIZE(tracked));
+    if(tracked[i].n==sizeof(active)){assert(live==1);live--;}
+    else {assert(histories);histories--;}
+    heap_live-=tracked[i].n;tracked[i].p=NULL;host_free(p);
 }
 int lism_studio_storage_read(void *p,size_t n,struct lism_snapshot_info *i){
-    assert(p==&saved && n==sizeof(active));if(read_rc)return read_rc;
+    assert(p==&active && n==sizeof(active));if(read_rc)return read_rc;
     i->length=flash_size;i->generation=16;memcpy(p,&flash,flash_size);return 0;
 }
 int lism_studio_storage_save(const void *p,size_t n,struct lism_snapshot_info *i){
@@ -120,6 +136,42 @@ int main(int argc,char **argv){
     deny_alloc=false;schedule_rc=-EIO;assert(cmd(2)==-EIO && !live);schedule_rc=1;
     disconnect_on_alloc=true;assert(cmd(2)==-EACCES && !live);disconnect_on_alloc=false;
     lism_studio_request_epoch(epoch);
+    /* A timing read must return all 256 bytes, even with no heap.
+     * Check every byte-start including role-specific bits and tail zeros. */
+    deny_alloc=true;
+    unsigned before=allocs;
+    for(size_t j=offsetof(struct lism_model,holdtap);j<sizeof(active);j++){
+        assert(!lism_studio_command(8,status.boot_id,status.active_revision,j,0,NULL,0,response,&response_size));
+        assert(response_size==MIN(256,sizeof(stock)-j));
+        assert(!memcmp(response,(uint8_t *)&stock+j,response_size));
+    }
+    assert(before==allocs);deny_alloc=false;
+    patch(&altered);deny_alloc=true;
+    assert(cmd(4)==-ENOMEM && !undo && !live && flags()==1);
+    check_read(1,&stock);check_read(12,&stock);deny_alloc=false;
+    patch(&altered);assert(!cmd(4) && undo && histories==1 && !live && flags()==3);
+    deny_alloc=true;assert(cmd(6)==-ENOMEM && undo && flags()==3);deny_alloc=false;
+    check_read(12,&stock);check_read(1,&altered);
+    struct lism_model other=altered;
+    const size_t first=heap_live;
+    for(unsigned j=0;j<128;j++){
+        other.layers[0][0]=(j&1)?'X':'Y';
+        patch(&other);deny_alloc=true;assert(!cmd(4));deny_alloc=false;
+        assert(histories==1 && heap_live==first && !live);check_read(12,&stock);
+    }
+    /* Layer 7 shares its block with the start of the binding table. Use a
+     * separate block between the changed layer 0 and binding 2 here. */
+    _Static_assert(offsetof(struct lism_model,layers[4])/UNDO_BLOCK!=
+                   offsetof(struct lism_model,bindings[0][2])/UNDO_BLOCK,"test needs another block");
+    other.layers[4][0]='K';patch(&other);deny_alloc=true;
+    assert(cmd(4)==-ENOMEM && flags()==3 && heap_live==first);deny_alloc=false;
+    check_read(12,&stock);assert(active.layers[4][0]==stock.layers[4][0]);
+    patch(&other);assert(!cmd(4) && histories==2);
+    check_read(12,&stock);check_read(1,&other);
+    patch(&stock);assert(!cmd(4) && flags()==1 && !heap_live && !undo);
+    patch(&altered);disconnect_on_alloc=true;
+    assert(cmd(4)==-EACCES && !heap_live && !undo);disconnect_on_alloc=false;
+    lism_studio_request_epoch(epoch);
     patch(&altered);
     assert(cmd(2)==-EBUSY && cmd(6)==-EBUSY && cmd(7)==-EBUSY && cmd(5)==-EBUSY);
     assert(!strcmp(lism_update_permit(false),"busy"));
@@ -136,6 +188,12 @@ int main(int argc,char **argv){
     submit_rc=-EIO;assert(cmd(5)==-EIO && !saving && flags()==11);submit_rc=1;
     storage_rc=-EIO;assert(cmd(5)==-EIO && flags()==11);
     check_read(12,&stock);check_read(1,&altered);
+    /* A commit reached flash but its final readback returned an error.
+     * Further edits and discard must still use the old acknowledged image. */
+    patch(&other);assert(!cmd(4));check_read(12,&stock);check_read(1,&other);
+    assert(!cmd(6));check_read(12,&stock);check_read(1,&stock);
+    assert(!undo && !heap_live && !memcmp(&flash,&altered,sizeof(flash)));
+    patch(&altered);assert(!cmd(4));
     timeout_save=true;assert(cmd(5)==-ETIMEDOUT && flags()==7 && saving);
     epoch++;lism_studio_request_epoch(epoch);assert(!cmd(10) && !unlocked);
     unlocked=true;relock_pending=false;
@@ -152,9 +210,9 @@ int main(int argc,char **argv){
     patch(&stock);editing->magic=0;assert(cmd(4)==-EPROTONOSUPPORT && !live);
     patch(&stock);idle=false;assert(cmd(4)==-EBUSY && !live);idle=true;
     check_read(1,&altered);
-    assert(!cmd(2));uint32_t first=edit_token;
-    assert(!cmd(9) && !live && cmd(9)==-ESTALE);assert(!cmd(2) && first!=edit_token);
-    assert(lism_studio_command(4,status.boot_id,status.active_revision,0,first,NULL,0,response,&response_size)==-ESTALE);
+    assert(!cmd(2));uint32_t first_token=edit_token;
+    assert(!cmd(9) && !live && cmd(9)==-ESTALE);assert(!cmd(2) && first_token!=edit_token);
+    assert(lism_studio_command(4,status.boot_id,status.active_revision,0,first_token,NULL,0,response,&response_size)==-ESTALE);
     now=14999;
     assert(!lism_studio_command(3,status.boot_id,status.active_revision,0,edit_token,&stock,1,response,&response_size));
     now=15001;edit_timeout(&edit_timer);assert(live==1 && edit_timer.delay==14999);
@@ -166,7 +224,7 @@ int main(int argc,char **argv){
     for(int i=0;i<512;i++){assert(!cmd(2));assert(cmd(8)==-EBUSY && live==1 && !memcmp(editing,&active,sizeof(active)));assert(!cmd(9) && !live);assert(!cmd(8) && !live);}
     check_read(1,&altered);check_read(12,&altered);check_read(8,&stock);
     assert(!cmd(7) && !cmd(5) && flags()==1);check_read(12,&stock);
-    assert(!irq && !live && !editing && !config_lock && peak==1);
-    printf("PASS role %d, %u scratch allocations, peak %zu bytes, live 0\n",TEST_ROLE,allocs,peak*sizeof(active));
+    assert(!irq && !heap_live && !histories && !undo && !live && !editing && !config_lock && peak==1);
+    printf("PASS role %d, %u scratch allocations, host payload peak %zu bytes, live 0\n",TEST_ROLE,allocs,heap_peak);
     return 0;
 }

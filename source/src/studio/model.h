@@ -67,6 +67,8 @@ int lism_model_upgrade(struct lism_model *,size_t);
 int lism_model_add_name(struct lism_model *, const char *);
 int lism_model_validate(const struct lism_model *, unsigned role);
 void lism_model_init(struct lism_model *, unsigned role);
+int lism_model_stock_read(unsigned role, const struct lism_model_holdtap holdtap[2],
+                          size_t offset, void *out, size_t n);
 
 static inline uint32_t lism_step(const struct lism_model *m,unsigned slot,unsigned step) {
     return step<12 ? m->extra.slots[slot].steps[step] : m->macro_tail[slot][step-12];

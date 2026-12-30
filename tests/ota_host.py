@@ -1,4 +1,4 @@
-"""Replay actual R26 update code on a memory-backed external flash.
+"""Replay actual R26 and R27 update code on a memory-backed external flash.
 The board control, timer and NVMC are simulated. The mbedTLS sources, signed
 applications, verifier, transfer state machine and authorization handoff are real.
 Run in the pinned build container with /deps:ro and /ota:ro from dist/update/ota.
@@ -8,7 +8,8 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'source/tools'))
 from source_util import function
-src=root/'source/src/ota'
+prior='--from-r26' in sys.argv
+src=root/('tests/fixtures/r26-ota' if prior else 'source/src/ota')
 s=(src/'self_update.c').read_text()
 v=root/'verification'
 lib=Path('/deps/modules/crypto/mbedtls')
@@ -39,7 +40,14 @@ static int OTA_ROLE, LISM_WEB_RELEASE, apply_work;
 static uint8_t build8[8], digest[32];
 #define LISM_WEB_BUILD build8
 static uint8_t file[APP_MAX+128],stage[APP_MAX];
+#if PRIOR
 static uint32_t page_buf[PAGE/4];
+#else
+static uint32_t packet_buf[64],*page_buf;
+static bool deny_page,deny_sched;
+static void *page_alloc(size_t n){assert(n==PAGE);return deny_page?NULL:malloc(n);}
+#define malloc(n) page_alloc(n)
+#endif
 static mbedtls_sha256_context hash_ctx;
 static void *ext=NULL;
 static uint32_t written,stage_size,stage_crc,erased_upto,nonce;
@@ -62,7 +70,11 @@ static uint32_t sys_get_le32(const uint8_t *p){uint32_t x;memcpy(&x,p,4);return 
 static void sys_put_le32(uint32_t x,uint8_t *p){memcpy(p,&x,4);}
 static void atomic_set(int *p,int x){*p=x;}
 static void atomic_clear(int *p){*p=0;}
-static int k_work_reschedule(int *w,int ms){assert(w==&apply_work && ms==1500);scheduled++;return 1;}
+static int k_work_reschedule(int *w,int ms){assert(w==&apply_work && ms==1500);
+#if !PRIOR
+ if(deny_sched)return -EIO;
+#endif
+ scheduled++;return 1;}
 static int flash_erase(void *dev,uint32_t off,size_t n){
  assert(off%PAGE==0 && n==PAGE && off+n<=APP_MAX);erases++;memset(stage+off,255,n);return 0;
 }
@@ -80,7 +92,7 @@ static uint32_t crc32_ieee_update(uint32_t x,const uint8_t *p,uint32_t n){
 """
 code=code.replace('static uint32_t crc32_ieee_update',function(s,'crc_update').replace('__ramfunc ','')+'\nstatic uint32_t crc32_ieee_update')
 code+=re.search(r'enum ota_op [^;]+;', (src/'ota.h').read_text())[0]+'\n'
-for f in ['stage_begin','stage_data','stage_check','authorize_header','process']:
+for f in ([] if prior else ['acquire_page','release_page'])+['stage_begin','stage_data','stage_check','authorize_header','process']:
     code+=function(s,f)+'\n'
 code+=r"""
 static uint8_t q[266],out[16];
@@ -115,10 +127,11 @@ static void trial(char *path,int role){
  assert(!request(OTA_PROBE,0,NULL,0));sys_put_le32(nonce,q+2);
  assert(!request(OTA_BEGIN,0,file,128));assert(!request(OTA_ABORT,0,NULL,0));
  assert(request(OTA_DATA,0,file+128,256)==-ESTALE);
- /* The real R25 and R26 share the same OTA verifier source. Replay the
-  * complete signed transfer with the earlier installed build identity. */
- static const uint8_t prior[8]={0x2c,0x17,0x0f,0x97,0xf7,0xf2,0x28,0x82};
- assert(file[9]==26);LISM_WEB_RELEASE=25;memcpy(build8,prior,8);
+ assert(file[9]==27);
+#if PRIOR
+ static const uint8_t prior_id[8]={0xfe,0xaf,0xcf,0x8c,0x66,0x80,0xab,0xf3};
+ LISM_WEB_RELEASE=26;memcpy(build8,prior_id,8);
+#endif
  assert(!request(OTA_PROBE,0,NULL,0));sys_put_le32(nonce,q+2);
  assert(!request(OTA_BEGIN,0,file,128));
  for(unsigned i=0;i<total-128;i+=256){
@@ -128,18 +141,36 @@ static void trial(char *path,int role){
  assert(written==total-128 && !memcmp(stage,file+128,written));
  stage[400]^=1;assert(request(OTA_CHECK,0,NULL,0)==-EBADMSG);
  assert(request(OTA_APPLY,0,NULL,0)<0&&!scheduled);stage[400]^=1;
+#if !PRIOR
+ assert(!page_buf);deny_page=true;
+ assert(request(OTA_CHECK,0,NULL,0)==-ENOMEM && !page_buf && !committed);
+ deny_page=false;
+#endif
  assert(!request(OTA_CHECK,0,NULL,0));
  power=false;assert(request(OTA_APPLY,0,NULL,0)<0&&!scheduled);power=true;
+#if !PRIOR
+ assert(!page_buf);deny_page=true;
+ assert(request(OTA_APPLY,0,NULL,0)==-ENOMEM && !page_buf && !committed);
+ deny_page=false;deny_sched=true;
+ assert(request(OTA_APPLY,0,NULL,0)==-EIO && !page_buf && !committed);
+ deny_sched=false;
+#endif
  assert(!request(OTA_APPLY,0,NULL,0)&&scheduled==1);
  assert(request(OTA_PROBE,0,NULL,0)<0&&request(OTA_APPLY,0,NULL,0)<0&&scheduled==1);
- printf("PASS signed R25 -> R26 role %d %u bytes, full transfer + refusal cases\n",role,written);
+#if !PRIOR
+ assert(page_buf && !stage_check());
+ now+=120001;assert(request(OTA_ABORT,0,NULL,0)==-EBUSY && page_buf && !stage_check());
+ release_page(); /* reset boundary */
+#endif
+ printf("PASS signed R%d -> R27 role %d %u bytes, full transfer + refusal cases\n",PRIOR?26:27,role,written);
 }
 int main(int argc,char **argv){assert(argc==7);for(int i=1;i<=6;i++)trial(argv[i],i);}
 """
-(v/'r26-ota-host.c').write_text(code)
-binary=v/'r26-ota-host'
-subprocess.run(['cc','-O2','-DMBEDTLS_PSA_P256M_DRIVER_ENABLED','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-fsanitize=undefined,address','-fno-pie','-no-pie',
-    '-I'+str(src),'-I'+str(lib/'include'),'-I'+str(lib/'library'),'-I'+str(p256), str(v/'r26-ota-host.c'),
+name='r26-to-r27-host' if prior else 'r27-ota-host'
+(v/(name+'.c')).write_text(code)
+binary=v/name
+subprocess.run(['cc','-DPRIOR='+str(int(prior)),'-O2','-DMBEDTLS_PSA_P256M_DRIVER_ENABLED','-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-fsanitize=undefined,address','-fno-pie','-no-pie',
+    '-I'+str(src),'-I'+str(lib/'include'),'-I'+str(lib/'library'),'-I'+str(p256), str(v/(name+'.c')),
     str(p256/'p256-m.c'),str(lib/'library/sha256.c'),str(lib/'library/platform_util.c'),'-o',str(binary)],check=True)
 if '--compile-only' not in sys.argv:
     roles=['home','work','right','left','joystick','circlepad']

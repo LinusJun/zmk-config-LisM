@@ -1,5 +1,5 @@
-"""Compile actual R11 transaction code and generated ZMK exporters with host stubs.
-Run in the pinned container after ram_guard.py. Fixtures are decoded from UF2.
+"""Compile actual R27 transaction code and generated ZMK exporters with host stubs.
+Run in the pinned build container after build_local.py. Fixtures are decoded from UF2.
 A simulated single-core scheduler controls the storage completion and timer.
 """
 from pathlib import Path
@@ -25,7 +25,7 @@ def build(role,idx,d):
     holdtap=(gen/'behavior_hold_tap.c').read_text()
     pre=(here/'transaction_port.h').read_text()
     test=(here/'transactions.c').read_text()
-    units=[pre,cfg[cfg.index('static struct lism_model active, saved;'):cfg.index('unsigned lism_studio_role(void)')],
+    units=[pre,'#include "undo.h"',cfg[cfg.index('static struct lism_model active;'):cfg.index('unsigned lism_studio_role(void)')],
         parts(cfg,'lism_studio_request_current lism_studio_request_epoch lism_studio_model_binding lism_studio_native_binding'),
         parts(keymap,'lism_studio_keymap_export lism_studio_keymap_apply'),
         parts(combo,'lism_studio_combo_export lism_studio_combo_apply'),
